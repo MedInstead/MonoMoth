@@ -48,6 +48,7 @@
 .local/share/vscode-glass/patch.py
 # --- themes, widgets, icons, sounds
 .local/share/plasma/plasmoids
+!.local/share/plasma/plasmoids/local.island12
 .local/share/plasma/desktoptheme
 .local/share/plasma/look-and-feel
 .local/share/plasma/shells
@@ -57,6 +58,8 @@
 .local/share/aurorae
 .local/share/sounds
 .local/share/hud-osd
+.local/share/icons/Gothic-Sigil
+.local/share/icons/Bone-White
 .local/share/icons/Bibata-Modern-Ice
 .local/share/icons/yet-another-monochrome-icon-set
 .local/bin/sync-lockscreen-wallpaper

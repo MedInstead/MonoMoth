@@ -38,6 +38,7 @@ After a VS Code update, `~/.local/share/vscode-glass/apply.sh` makes it see-thro
 | HUD Island, HUD Lyrics, Moth Tray, desktop switcher, hotspot button | `home/.local/share/plasma/plasmoids/local.*` |
 | Lock, loading and login screens (Halo) | `plasma/shells/local.halo`, `plasma/look-and-feel/local.halo.splash`, `system/usr/share/sddm/themes/halo` |
 | Volume and brightness popup, sounds | `home/.local/share/hud-osd`, `sounds/hud-soft` |
+| Mouse pointers Gothic Sigil and Bone White (switch in the HUD Island, under POINTER) | `home/.local/share/icons` |
 | Konsole colors, prompt, animated greeting | `konsole`, `.config/fish/ash-bone.fish`, `.config/fastfetch` |
 | See-through Dolphin and VS Code | `.config/Kvantum`, `vscode-glass` |
 | Panels, widgets, shortcuts, window effects | `home/.config` |
@@ -50,7 +51,8 @@ positions, the apps themselves beyond `packages.txt`, and your own documents.
 ## Credits
 
 Other people's work, each under its own license: Monochrome (pwyde), a2n.kuro (bouteillerAlan), Yet Another Monochrome
-Icon Set, Bibata cursors, Panel Colorizer / Audio Visualizer / Smart Video Wallpaper (luisbocanegra), KDE Control Station
+Icon Set, [Gothic Sigil Cursor](https://github.com/CYoJkoY/GothicSigilCursor) (CYoJkoY, CC BY 4.0, converted to Linux with small
+changes), [Bone-cursor](https://store.kde.org/p/2136527) (darkeye90, CC BY-SA, made white), Bibata cursors, Panel Colorizer / Audio Visualizer / Smart Video Wallpaper (luisbocanegra), KDE Control Station
 (EliverLara), YoRHa HUD (AxZoRos), Now Playing (ruinivist), Chorus (Netherizzium), Media Player Improved (Qehbr), Thermal
 Monitor (olib), CatWalk R, OnlyLyrics, Vibrance (ABu33), Transparent Zen (sameerasw) and the cava shader authors.
 

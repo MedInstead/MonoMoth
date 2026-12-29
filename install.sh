@@ -38,7 +38,8 @@ files() {
     grep -rlIZ --exclude-dir=icons '@HOME@' "$t" | xargs -0r sed -i "s|@HOME@|$HOME|g"
     rsync -a --backup --backup-dir="$B" "$t/" "$HOME/" || bad "Some files could not be copied."
     rm -rf "$t"
-    mkdir -p "$HOME/.icons"; [ -e "$HOME/.icons/Bibata-Modern-Ice" ] || ln -s "$HOME/.local/share/icons/Bibata-Modern-Ice" "$HOME/.icons/"
+    mkdir -p "$HOME/.icons" # KDE looks for mouse pointers here
+    for c in Gothic-Sigil Bone-White Bibata-Modern-Ice; do [ -e "$HOME/.icons/$c" ] || ln -s "$HOME/.local/share/icons/$c" "$HOME/.icons/"; done
     [ -f /usr/share/cachyos-fish-config/cachyos-config.fish ] || sed -i '/^source \/usr\/share\/cachyos/s/^/# /' "$HOME/.config/fish/config.fish"
     if [ -z "${RICE_TEST:-}" ]; then systemctl --user daemon-reload; systemctl --user enable sync-lockscreen-wallpaper.path 2>/dev/null; fi
     kbuildsycoca6 --noincremental >/dev/null 2>&1
@@ -54,7 +55,7 @@ build() {
             f=$(find "$t/v/build" -name "${k#*/}.so" | head -1); [ -n "$f" ] && install -Dm755 "$f" "$HOME/.local/lib/qt6/plugins/kwin/effects/$k.so"
         done; echo "  vibrance effect: built"
     else tail -5 "$t/v.log"; bad "The vibrance (color) effect did not build."; fi
-    if bash "$HOME/.local/share/plasma/plasmoids/local.island12/contents/ui/blur/src/build.sh" >"$t/b.log" 2>&1; then echo "  island blur: built"
+    if bash "$HOME/.local/share/plasma/plasmoids/local.island14/contents/ui/blur/src/build.sh" >"$t/b.log" 2>&1; then echo "  island blur: built"
     else tail -5 "$t/b.log"; bad "The island's blur did not build; the saved copy is used."; fi
     (cd "$HOME/.config/fastfetch/art/anim" && gcc -O2 gaze.c -o gaze.new $(pkg-config --cflags --libs libsystemd) 2>"$t/g.log" && mv gaze.new gaze) && echo "  terminal art: built" || { rm -f "$HOME/.config/fastfetch/art/anim/gaze.new"; bad "The terminal art helper did not build; the saved copy is used."; }
     rm -rf "$t"
@@ -65,7 +66,7 @@ system() {
     local wall=home/Videos/Wallpapers/ukdsnj7r2f-2prob4-wallsflow-com.mp4 q
     sudo cp -r --no-preserve=ownership system/. / || { bad "System files were not copied."; return; }
     sudo cp "$wall" /usr/share/sddm/themes/halo/background.mp4; sudo cp "$wall" /usr/share/sddm/themes/breeze-video/background.mp4
-    sudo cp -r --no-preserve=ownership home/.local/share/icons/Bibata-Modern-Ice /usr/share/icons/
+    sudo cp -r --no-preserve=ownership home/.local/share/icons/Gothic-Sigil /usr/share/icons/ # the login screen's pointer
     q=$(qmake6 -query QT_VERSION 2>/dev/null)
     [ "${q%.*}" = "$(cut -d. -f1,2 extras/qt-version.txt)" ] || colorizer
     if [ ! -f /etc/hotspot/settings ]; then

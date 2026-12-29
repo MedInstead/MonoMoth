@@ -2,6 +2,6 @@
 Type=Application
 Name=Aero Shell
 Comment=Phone, desktop widgets and effects of the Frutiger Aero theme
-Exec=sh -c "$HOME/.config/hyper-aero/scripts/aero-shell start"
+Exec=systemctl --user start aero-shell.service
 X-KDE-autostart-phase=2
 NoDisplay=true

@@ -2,6 +2,7 @@
 # Rebuilds this desktop on an Arch-based system (CachyOS, Arch, EndeavourOS) with KDE Plasma 6.
 #   ./install.sh              everything
 #   ./install.sh files apps   only those steps: packages files build system apps
+#   THEME=aero ./install.sh   start with Frutiger Aero instead of MonoMoth
 # Run it as your normal user. Files it replaces are kept in ~/.local/share/rice-backup/<date>.
 set -uo pipefail
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
@@ -38,8 +39,11 @@ files() {
     grep -rlIZ --exclude-dir=icons '@HOME@' "$t" | xargs -0r sed -i "s|@HOME@|$HOME|g"
     rsync -a --backup --backup-dir="$B" "$t/" "$HOME/" || bad "Some files could not be copied."
     rm -rf "$t"
+    python3 "$HOME/.local/share/rice/rice.py" lay ${THEME:-} || bad "The theme was not put in place."
+    ln -sfn "$([ "$(cat "$HOME/.local/share/rice/current")" = aero ] && echo local.aero || echo local.halo)" "$HOME/.local/share/plasma/shells/local.rice.lock" # the lock screen
+    fc-cache "$HOME/.local/share/fonts" 2>/dev/null
     mkdir -p "$HOME/.icons" # KDE looks for mouse pointers here
-    for c in Gothic-Sigil Bone-White Bibata-Modern-Ice; do [ -e "$HOME/.icons/$c" ] || ln -s "$HOME/.local/share/icons/$c" "$HOME/.icons/"; done
+    for c in Gothic-Sigil Bone-White Bibata-Modern-Ice Aero-Glass; do [ -e "$HOME/.icons/$c" ] || ln -s "$HOME/.local/share/icons/$c" "$HOME/.icons/"; done
     [ -f /usr/share/cachyos-fish-config/cachyos-config.fish ] || sed -i '/^source \/usr\/share\/cachyos/s/^/# /' "$HOME/.config/fish/config.fish"
     if [ -z "${RICE_TEST:-}" ]; then systemctl --user daemon-reload; systemctl --user enable sync-lockscreen-wallpaper.path 2>/dev/null; fi
     kbuildsycoca6 --noincremental >/dev/null 2>&1
@@ -55,8 +59,10 @@ build() {
             f=$(find "$t/v/build" -name "${k#*/}.so" | head -1); [ -n "$f" ] && install -Dm755 "$f" "$HOME/.local/lib/qt6/plugins/kwin/effects/$k.so"
         done; echo "  vibrance effect: built"
     else tail -5 "$t/v.log"; bad "The vibrance (color) effect did not build."; fi
-    if bash "$HOME/.local/share/plasma/plasmoids/local.island14/contents/ui/blur/src/build.sh" >"$t/b.log" 2>&1; then echo "  island blur: built"
-    else tail -5 "$t/b.log"; bad "The island's blur did not build; the saved copy is used."; fi
+    for f in local.island15 local.aero.island1; do
+        if bash "$HOME/.local/share/plasma/plasmoids/$f/contents/ui/blur/src/build.sh" >"$t/b.log" 2>&1; then echo "  $f blur: built"
+        else tail -5 "$t/b.log"; bad "The blur of $f did not build; the saved copy is used."; fi
+    done
     (cd "$HOME/.config/fastfetch/art/anim" && gcc -O2 gaze.c -o gaze.new $(pkg-config --cflags --libs libsystemd) 2>"$t/g.log" && mv gaze.new gaze) && echo "  terminal art: built" || { rm -f "$HOME/.config/fastfetch/art/anim/gaze.new"; bad "The terminal art helper did not build; the saved copy is used."; }
     rm -rf "$t"
 }
@@ -66,7 +72,14 @@ system() {
     local wall=home/Videos/Wallpapers/ukdsnj7r2f-2prob4-wallsflow-com.mp4 q
     sudo cp -r --no-preserve=ownership system/. / || { bad "System files were not copied."; return; }
     sudo cp "$wall" /usr/share/sddm/themes/halo/background.mp4; sudo cp "$wall" /usr/share/sddm/themes/breeze-video/background.mp4
-    sudo cp -r --no-preserve=ownership home/.local/share/icons/Gothic-Sigil /usr/share/icons/ # the login screen's pointer
+    sudo cp -r --no-preserve=ownership home/.local/share/icons/{Gothic-Sigil,Aero-Glass} /usr/share/icons/ # the login screens' pointers
+    sudo mkdir -p /usr/local/share/fonts/aero; sudo cp home/.local/share/fonts/aero/*.ttf /usr/local/share/fonts/aero/; sudo fc-cache /usr/local/share/fonts
+    local a m e w=home/.config/hyper-aero/wallpapers # the Aero login screen's films
+    for m in day night; do for e in mp4 jpg; do
+        n=; [ $m = night ] && n=-night; sudo cp "$w/aero-motion$n.$e" "/usr/share/sddm/themes/aero/blue-$m.$e"
+        for a in red green black; do sudo cp "$w/aero-$a-$m.$e" "/usr/share/sddm/themes/aero/$a-$m.$e"; done
+    done; done
+    sudo bash extras/login/install.sh "$USER" || bad "The login screen will not follow the theme."
     q=$(qmake6 -query QT_VERSION 2>/dev/null)
     [ "${q%.*}" = "$(cut -d. -f1,2 extras/qt-version.txt)" ] || colorizer
     if [ ! -f /etc/hotspot/settings ]; then

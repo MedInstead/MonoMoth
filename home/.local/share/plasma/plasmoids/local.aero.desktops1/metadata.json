@@ -1,0 +1,3 @@
+{ "KPackageStructure": "Plasma/Applet",
+  "KPlugin": { "Id": "local.aero.desktops1", "Name": "Aero Desktops", "Description": "Slim desktop switcher that stays visible with one desktop", "Icon": "user-desktop", "Category": "Windows and Tasks", "Version": "2.0", "EnabledByDefault": true },
+  "X-Plasma-API-Minimum-Version": "6.0" }

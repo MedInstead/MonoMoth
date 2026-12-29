@@ -7,5 +7,6 @@ ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
 qt6-multimedia qt6-multimedia-ffmpeg qt6-websockets qt6-svg qt6-tools ffmpeg libnotify
 python python-gobject python-dbus python-websockets
 yt-dlp deno
+quickshell playerctl papirus-icon-theme python-numpy python-pillow
 hostapd dnsmasq iw qrencode iptables networkmanager
 git rsync base-devel cmake extra-cmake-modules vulkan-headers kcmutils kwindowsystem

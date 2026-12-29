@@ -1,0 +1,35 @@
+#!/usr/bin/python3 -I
+"""Chooses the login screen: rice-login <theme> [<accent> <day|night>]
+Runs as root without a password, so it does only this: pick a theme that root listed in /etc/rice-login.conf
+(lines "theme cursor size"), and for a theme with a look.js its accent and day or night. Nothing else is taken from the caller."""
+import os, re, sys, tempfile
+LIST, CONF, THEMES = "/etc/rice-login.conf", "/etc/sddm.conf.d/10-rice.conf", "/usr/share/sddm/themes"
+def stop(why): sys.exit("rice-login: " + why)
+def put(path, text):
+    old = open(path, encoding="utf-8").read() if os.path.isfile(path) else None
+    if old == text: return
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path)); os.write(fd, text.encode()); os.fchmod(fd, 0o644); os.fsync(fd); os.close(fd); os.replace(tmp, path)
+def main(a):
+    if len(a) not in (1, 3): stop("usage: rice-login <theme> [<accent> <day|night>]")
+    known = {}
+    for line in open(LIST, encoding="utf-8"):
+        m = re.fullmatch(r"([a-z0-9-]{1,40}) ([A-Za-z0-9_-]{1,60}) (\d{2})", line.strip())
+        if m: known[m[1]] = m.groups()[1:]
+    if a[0] not in known: stop("this login screen is not on the list")
+    if not os.path.isfile(f"{THEMES}/{a[0]}/Main.qml"): stop("this login screen is not installed")
+    look = f"{THEMES}/{a[0]}/look.js"
+    if len(a) == 3:
+        if not re.fullmatch(r"blue|red|green|black|c-[0-9]{1,3}-[0-9]{1,3}", a[1]) or a[2] not in ("day", "night"): stop("unknown accent or mode")
+        if os.path.isfile(look) and not os.path.islink(look):
+            base = a[1] if a[1] in ("blue", "red", "green", "black") else "blue"
+            put(look, f'.pragma library\nvar accent = "{a[1]}", mode = "{a[2]}", still = "{base}-{a[2]}.jpg"\n')
+    cursor, size = known[a[0]]; want = {"Current": a[0], "CursorTheme": cursor, "CursorSize": size}; out = []; section = ""; seen = False
+    for line in (open(CONF, encoding="utf-8").read().splitlines() if os.path.isfile(CONF) else []):
+        if line.startswith("["):
+            section = line.strip()
+            out.append(line)
+            if section == "[Theme]" and not seen: seen = True; out += [f"{k}={v}" for k, v in want.items()]
+        elif not (section == "[Theme]" and line.split("=")[0].strip() in want): out.append(line)
+    if not seen: out = ["[Theme]"] + [f"{k}={v}" for k, v in want.items()] + out
+    put(CONF, "\n".join(out) + "\n")
+main(sys.argv[1:])

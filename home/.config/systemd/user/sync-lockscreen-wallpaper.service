@@ -1,5 +1,7 @@
 [Unit]
 Description=Sync KDE lock screen wallpaper with active desktop wallpaper
+# Plasma saves its settings in bursts, and the normal limit of 5 starts would switch this off
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot

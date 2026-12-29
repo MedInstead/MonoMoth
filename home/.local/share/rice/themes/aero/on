@@ -1,0 +1,9 @@
+#!/bin/bash
+# after switching to Frutiger Aero
+L=$HOME/.local/share/plasma/shells/local.rice.lock; [ -e "$L" ] && [ ! -L "$L" ] || ln -sfn local.aero "$L"
+A=$HOME/.config/hyper-aero; look=$(cat "$A/theme/accent" 2>/dev/null || echo blue); mode=$(cat "$A/theme/mode" 2>/dev/null || echo day)
+[ -x "$HOME/.local/bin/sync-lockscreen-wallpaper" ] && "$HOME/.local/bin/sync-lockscreen-wallpaper"
+[ -n "$RICE_TEST" ] || sudo -n /usr/local/libexec/rice-login aero "$look" "$mode" 2>/dev/null
+# a safety copy can be older than the look that was chosen last, and a new computer has not drawn it yet
+[ "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)" = "Aero-$look-$mode" ] && [ -d "$HOME/.local/share/plasma/desktoptheme/Aero-$look-$mode" ] || python3 "$A/scripts/night-deck.py" reapply
+exec "$A/scripts/aero-shell" start

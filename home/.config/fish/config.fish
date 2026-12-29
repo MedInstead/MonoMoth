@@ -6,5 +6,5 @@ source /usr/share/cachyos-fish-config/cachyos-config.fish
 #    # smth smth
 #end
 
-# Ash and Bone terminal look
-source ~/.config/fish/ash-bone.fish
+# The look of the terminal belongs to the desktop theme
+source ~/.config/fish/theme.fish

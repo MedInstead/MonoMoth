@@ -1,0 +1,10 @@
+[Unit]
+Description=Phone, desktop widgets and effects of the Frutiger Aero theme
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=AERO_UNIT=1 LC_CTYPE=C.UTF-8
+ExecStart=%h/.config/hyper-aero/scripts/aero-shell start
+ExecStop=%h/.config/hyper-aero/scripts/aero-shell stop

@@ -1,14 +1,11 @@
 # What gets saved, relative to your home folder. One per line; lines starting with ! are left out.
+# What belongs to one theme (home/.local/share/rice/look.list) is taken out of these files and saved
+# in home/.local/share/rice/themes/<theme> instead, so the themes never overwrite each other here.
 # --- KDE settings
 .config/kdeglobals
 .config/kwinrc
-.config/plasmarc
-.config/plasmashellrc
-.config/plasma-org.kde.plasma.desktop-appletsrc
 .config/kactivitymanagerdrc
 .config/kglobalshortcutsrc
-.config/kscreenlockerrc
-.config/ksplashrc
 .config/kcminputrc
 .config/kxkbrc
 .config/konsolerc
@@ -22,15 +19,43 @@
 .config/systemd/user/plasma-dolphin.service.d
 .config/systemd/user/plasma-kwin_wayland.service.d
 .config/systemd/user/plasma-plasmashell.service.d
+# --- the theme switcher and its themes
+.local/share/rice
+!.local/share/rice/safety
+!.local/share/rice/current
+!.local/share/rice/lock
+!.local/share/rice/switching
+.local/bin/rice
+.local/share/applications/rice-next.desktop
+# --- Frutiger Aero: phone, desktop widgets, effects, looks
+.config/hyper-aero
+!.config/hyper-aero/wallpapers/custom
+!.config/hyper-aero/weather-location
+!.config/hyper-aero/theme/accent
+!.config/hyper-aero/theme/mode
+!.config/hyper-aero/theme/wallpaper
+!.config/hyper-aero/theme/state.json
+!.config/hyper-aero/theme/config.json
+!.config/hyper-aero/theme/.daemon.lock
+!.config/hyper-aero/theme/.apply.lock
+.config/quickshell
+.config/systemd/user/aero-shell.service
+.local/share/fonts/aero
+.local/share/icons/Aero-Glass
+!.local/share/color-schemes/Aero-*
+!.local/share/plasma/desktoptheme/Aero-*
+!.local/share/aurorae/themes/Aero-*
+!.local/share/konsole/FrutigerAero.colorscheme
+!.config/fastfetch/art/aero-orb.txt
+!.config/Kvantum/AeroClear
 # --- GTK apps
 .config/gtk-3.0
 !.config/gtk-3.0/bookmarks
 .config/gtk-4.0
-.config/xsettingsd
-.gtkrc-2.0
 # --- terminal
 .config/fish/config.fish
 .config/fish/ash-bone.fish
+.config/fish/aero.fish
 .config/fish/conf.d/halo-lock.fish
 .config/fastfetch
 .config/btop
@@ -42,16 +67,17 @@
 # --- apps
 .config/Kvantum
 .config/Code/User/settings.json
-.config/Code/User/glass.css
 .local/share/vscode-glass/apply.sh
 .local/share/vscode-glass/undo.sh
 .local/share/vscode-glass/patch.py
 # --- themes, widgets, icons, sounds
 .local/share/plasma/plasmoids
 !.local/share/plasma/plasmoids/local.island12
+!.local/share/plasma/plasmoids/local.island14
 .local/share/plasma/desktoptheme
 .local/share/plasma/look-and-feel
 .local/share/plasma/shells
+!.local/share/plasma/shells/local.rice.lock
 .local/share/plasma/wallpapers
 .local/share/kwin
 .local/share/color-schemes

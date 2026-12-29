@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Switch Desktop Theme
+Comment=Go to the next desktop theme
+Exec=sh -c "$HOME/.local/bin/rice next"
+Icon=preferences-desktop-theme-global
+Categories=Settings;
+Keywords=rice;theme;monomoth;aero;

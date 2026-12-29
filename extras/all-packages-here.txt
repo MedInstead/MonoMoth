@@ -178,6 +178,7 @@ plasma-nm
 plasma-pa
 plasma-systemmonitor
 plasma-thunderbolt
+playerctl
 plocate
 plymouth
 poppler-glib
@@ -191,6 +192,7 @@ python-numpy
 python-packaging
 python-pillow
 python-websockets
+quickshell
 realtime-privileges
 rebuild-detector
 reflector

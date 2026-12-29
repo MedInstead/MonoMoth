@@ -1,0 +1,37 @@
+[Notification Messages]
+klipperClearHistoryAskAgain=false
+
+[PlasmaViews][Panel 297]
+alignment=1
+floating=1
+panelLengthMode=1
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 297][Defaults]
+thickness=36
+
+[PlasmaViews][Panel 300]
+floating=1
+panelLengthMode=1
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 300][Defaults]
+thickness=36
+
+[PlasmaViews][Panel 302]
+alignment=2
+floating=1
+panelLengthMode=1
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 302][Defaults]
+thickness=36
+
+[PlasmaViews][Panel 305]
+floating=1
+panelLengthMode=1
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 305][Defaults]
+thickness=48
+

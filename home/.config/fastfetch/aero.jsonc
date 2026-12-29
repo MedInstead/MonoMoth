@@ -1,0 +1,23 @@
+{
+  "logo": { "padding": { "left": 2, "right": 4, "top": 1 } },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "blue", "output": "default" },
+    "bar": { "char": { "elapsed": "━", "total": "─" }, "border": { "left": "", "right": "" }, "width": 18, "color": { "elapsed": "blue", "total": "90" } },
+    "percent": { "type": ["num", "bar"], "color": { "green": "blue", "yellow": "yellow", "red": "red" } }
+  },
+  "modules": [
+    "break",
+    { "type": "title", "format": "{#1;34}◢ {user-name}{#0;90} on {#1;34}{host-name}" },
+    "break",
+    { "type": "host", "key": "Computer", "format": "{version}" },
+    { "type": "os", "key": "System  ", "format": "{name}" },
+    { "type": "kernel", "key": "Kernel  ", "format": "{release}" },
+    { "type": "uptime", "key": "Uptime  " },
+    { "type": "memory", "key": "Memory  ", "format": "{percentage-bar} {percentage}" },
+    { "type": "disk", "key": "Storage ", "folders": "/", "format": "{size-percentage-bar} {size-percentage}" },
+    { "type": "battery", "key": "Battery ", "format": "{capacity-bar} {capacity}" },
+    "break",
+    { "type": "colors", "symbol": "circle", "paddingLeft": 0 }
+  ]
+}

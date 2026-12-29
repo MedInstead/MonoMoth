@@ -3,17 +3,6 @@ Id_1=171e3ecd-9f48-4d9f-9fb0-17bcc0ca4b4b
 Number=1
 Rows=1
 
-[Effect-better-blur-dx]
-BlurStrength=4
-Brightness=32
-Contrast=105
-ForceContrastParams=false
-Saturation=42
-WindowClasses=class1\nclass2\nclass3\nzen\nkonsole\nmothtune\ncode
-
-[Effect-vibrance]
-Saturation=1.3000
-
 [ElectricBorders]
 BottomLeft=ApplicationLauncher
 BottomRight=ShowDesktop
@@ -21,15 +10,6 @@ BottomRight=ShowDesktop
 [NightColor]
 Active=false
 Mode=Constant
-
-[Plugins]
-better_blur_dxEnabled=true
-blurEnabled=false
-hud-desktop-dropEnabled=true
-vibranceEnabled=true
-
-[Script-hud-desktop-drop]
-zones=top;214,26;240,26
 
 [Xwayland]
 Scale=1

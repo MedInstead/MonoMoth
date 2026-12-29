@@ -1,0 +1,10 @@
+{
+  "wallpaper": "video",
+  "pause_when": "covered",
+  "visualizer_fps": 15,
+  "fx_fps": 20,
+  "desk_fps": 20,
+  "resident": true,
+  "transition": true,
+  "name": "equilibrado"
+}

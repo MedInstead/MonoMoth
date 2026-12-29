@@ -1,0 +1,7 @@
+[Sound Theme]
+Name=Hyper Aero
+Inherits=hud-soft,ocean
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

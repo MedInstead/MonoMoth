@@ -1,0 +1,20 @@
+#!/bin/bash
+# Starts, stops and opens the moving parts of the Aero desktop: aero-shell start|stop|restart|phone|control|carousel|radial|studio|edit|widgets
+S="$HOME/.config/hyper-aero/scripts"; export QS_ICON_THEME="${QS_ICON_THEME:-$(kreadconfig6 --group Icons --key Theme)}"
+# As a service of its own it lives on when the program that started it (the theme switcher, a panel) ends
+own() { [ -z "$AERO_UNIT$RICE_TEST" ] && [ -f "$HOME/.config/systemd/user/aero-shell.service" ]; }
+case ${1:-start} in
+start) own && exec systemctl --user restart aero-shell.service
+    setsid -f "$S/night-deck.py" daemon >/dev/null 2>&1 </dev/null; for i in desk fx phone; do "$S/$i.sh" daemon; done
+    "$S/kde.sh" rings start ;;
+stop) own && systemctl --user stop aero-shell.service
+    for i in desk fx phone carousel control studio; do pkill -u "$USER" -f "^qs -c aero-$i\$"; done; pkill -u "$USER" -f 'hyper-aero/scripts/(night-deck\.py daemon|aero-kwin\.py)'; qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect mouseclick >/dev/null 2>&1; exit 0 ;;
+restart) "$0" stop; sleep .6; exec "$0" start ;;
+phone) exec "$S/phone.sh" toggle ;;
+control) exec "$S/control.sh" ;;
+carousel) exec "$S/carousel.sh" ;;
+studio) exec "$S/studio.sh" ;;
+radial) exec "$S/fx.sh" radial ;;
+edit|widgets) [ "$1" = edit ] && exec "$S/desk.sh" edit; exec "$S/desk.sh" toggle ;;
+*) sed -n 2p "$0"; exit 1 ;;
+esac

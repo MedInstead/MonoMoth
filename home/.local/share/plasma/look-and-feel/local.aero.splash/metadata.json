@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "local.aero.splash",
+        "Name": "Aero",
+        "Description": "Startup screen matching the Aero login and lock screens",
+        "License": "GPL-3.0-or-later",
+        "Version": "1"
+    },
+    "X-Plasma-APIVersion": "2"
+}

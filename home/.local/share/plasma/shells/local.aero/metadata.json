@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Id": "local.aero",
+        "Name": "Aero lock screen",
+        "Description": "Only the lock screen; everything else comes from the normal desktop shell",
+        "License": "GPL-3.0-or-later",
+        "Version": "1"
+    },
+    "X-Plasma-APIVersion": "2"
+}

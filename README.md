@@ -3,6 +3,9 @@
 A monochrome, gothic-botanical KDE Plasma 6 desktop: skulls, moths, frosted glass and JetBrainsMono.
 Made for CachyOS / Arch with Plasma 6.8 on Wayland, 1920x1080.
 
+It comes with a second theme, **Frutiger Aero**: glass, gel buttons, bubbles and blue skies, in four colors, by day and by
+night. One button switches the whole desktop between them.
+
 ## Set it up on a fresh install
 
 ```
@@ -23,13 +26,33 @@ You can also run single steps: `./install.sh packages`, `files`, `build`, `syste
 After a big Plasma or Qt update, `./install.sh build` recompiles the parts that depend on it.
 After a VS Code update, `~/.local/share/vscode-glass/apply.sh` makes it see-through again.
 
+## Switch themes
+
+Press **Theme** in the island at the top (Meta+I), or run:
+
+```
+rice                  # which themes there are, and which one is on
+rice use aero         # or: rice use monomoth
+rice undo             # put back how everything was before the last switch
+```
+
+A switch takes about four seconds and changes the panels, widgets, wallpaper, colors, icons, pointer, fonts, sounds, window
+frames, terminal, Dolphin, VS Code, and the lock, loading and login screens. Shortcuts, touchpad, apps and files are shared. The
+theme you leave is saved first, and a switch that fails is put back by itself. `rice new <id> <name>` starts a third theme as a
+copy of the one that is on.
+
+In Frutiger Aero, the glass orbs in the top corners open the phone and the control panel; middle-click one for the radial menu,
+right-click for everything else. Colors, day/night and **All looks** are in the island. The weather stays off until you enter a
+city in the control panel.
+
 ## Save changes
 
 ```
 ./save.sh --push "what changed"
 ```
 
-`files.txt` lists what is saved. A save stops by itself if something looks like a password, key or e-mail address.
+This saves the theme that is on, and leaves the other one alone. `files.txt` lists what is saved, and
+`home/.local/share/rice/look.list` what belongs to a theme. A save stops by itself if something looks like a password, key or e-mail address.
 
 ## What is in it
 
@@ -41,7 +64,11 @@ After a VS Code update, `~/.local/share/vscode-glass/apply.sh` makes it see-thro
 | Mouse pointers Gothic Sigil and Bone White (switch in the HUD Island, under POINTER) | `home/.local/share/icons` |
 | Konsole colors, prompt, animated greeting | `konsole`, `.config/fish/ash-bone.fish`, `.config/fastfetch` |
 | See-through Dolphin and VS Code | `.config/Kvantum`, `vscode-glass` |
-| Panels, widgets, shortcuts, window effects | `home/.config` |
+| Shortcuts, window effects and everything both themes share | `home/.config` |
+| The theme switcher and each theme's own settings | `home/.local/share/rice` |
+| Frutiger Aero: phone, desktop widgets, effects, looks | `home/.config/quickshell`, `home/.config/hyper-aero` |
+| Frutiger Aero: island, tray, lyrics, desktops, screens, pointer | `plasma/plasmoids/local.aero.*`, `plasma/shells/local.aero`, `icons/Aero-Glass` |
+| Login screen helper: may only choose between the two listed login screens | `extras/login` |
 
 ## Not included
 
@@ -56,6 +83,12 @@ changes), [Bone-cursor](https://store.kde.org/p/2136527) (darkeye90, CC BY-SA, m
 (EliverLara), YoRHa HUD (AxZoRos), Now Playing (ruinivist), Chorus (Netherizzium), Media Player Improved (Qehbr), Thermal
 Monitor (olib), CatWalk R, OnlyLyrics, Vibrance (ABu33), Transparent Zen (sameerasw) and the cava shader authors.
 
-**Wallpaper source:** [Calavera on WallsFlow](https://wallsflow.com/live-wallpapers/other/1596-calavera.html), which labels it as
+**Frutiger Aero** is built on [HYPER·AERO](https://github.com/jotaperom/hyper-aero) by jotaperom, a Hyprland desktop under the
+GPL-3.0: the phone, desktop widgets, music glow, radial menu, studio, looks, sounds and all its wallpapers come from there. In December
+2026 they were changed to run on KDE Plasma, and the parts that belong to Hyprland were removed. The Aero parts of this repo
+(`hyper-aero`, `quickshell`, `local.aero*`, the `aero` login screen, `Aero-Glass`) are therefore under the
+[GPL-3.0](licenses/GPL-3.0.txt) too. Fonts: Exo 2, Michroma and Tenor Sans (SIL Open Font License, texts beside the fonts).
+
+**Wallpaper source (MonoMoth):** [Calavera on WallsFlow](https://wallsflow.com/live-wallpapers/other/1596-calavera.html), which labels it as
 Hunt: Showdown art. The original artist is not known to me. The wallpapers belong to their makers; if one is yours and
 you want it credited differently or removed, please open an issue.

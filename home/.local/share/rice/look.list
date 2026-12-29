@@ -1,0 +1,43 @@
+# What belongs to a theme. Everything not listed here is shared: touchpad, shortcuts, hotspot, sound, desktops...
+# file <path>                        the whole file or folder
+# json <path> <key>                 one text setting of a JSON file (VS Code)
+# keys <path> <group pattern> [key pattern]   only these settings of a file that is otherwise shared
+file .config/plasma-org.kde.plasma.desktop-appletsrc
+file .config/plasmashellrc
+file .config/plasmarc
+file .config/kscreenlockerrc
+file .config/ksplashrc
+file .config/Kvantum/kvantum.kvconfig
+file .config/gtk-3.0/settings.ini
+file .config/gtk-3.0/gtk.css
+file .config/gtk-3.0/colors.css
+file .config/gtk-3.0/window_decorations.css
+file .config/gtk-3.0/assets
+file .config/gtk-4.0/assets
+file .config/gtk-4.0/settings.ini
+file .config/gtk-4.0/gtk.css
+file .config/gtk-4.0/colors.css
+file .config/gtk-4.0/window_decorations.css
+file .config/xsettingsd/xsettingsd.conf
+file .gtkrc-2.0
+file .config/fish/theme.fish
+file .config/bat/config
+file .config/cava/config
+file .config/Code/User/glass.css
+file .config/autostart/aero-shell.desktop
+file .local/share/hud-osd/qml
+json .config/Code/User/settings.json workbench.colorTheme
+keys .config/kwinrc ^TabBox$ ^LayoutName$
+keys .config/kdeglobals ^Color(s|Effects):
+keys .config/kdeglobals ^General$ ^(ColorScheme|ColorSchemeHash|AccentColor|LastUsedCustomAccentColor|accentColorFromWallpaper|fixed|font|menuFont|smallestReadableFont|toolBarFont)$
+keys .config/kdeglobals ^Icons$
+keys .config/kdeglobals ^KDE$ ^(LookAndFeelPackage|contrast|frameContrast|widgetStyle)$
+keys .config/kdeglobals ^Sounds$ ^Theme$
+keys .config/kdeglobals ^WM$
+keys .config/kwinrc ^Effect-
+keys .config/kwinrc ^Plugins$
+keys .config/kwinrc ^org\.kde\.kdecoration2$
+keys .config/kwinrc ^Script-hud-desktop-drop$
+keys .config/kcminputrc ^Mouse$ ^cursor(Theme|Size)$
+keys .config/konsolerc ^Desktop\sEntry$ ^DefaultProfile$
+keys .config/btop/btop.conf ^$ ^(color_theme|theme_background)$

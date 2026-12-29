@@ -1,0 +1,24 @@
+/* See-through VS Code. Lower the number for more transparency (100% = solid), then fully restart VS Code.
+   Delete or rename this file to get the normal solid window back. */
+:root { --glass: 68%; }
+
+html, body { background: transparent !important; }
+.monaco-workbench { background-color: color-mix(in srgb, var(--vscode-editor-background) var(--glass), transparent) !important; }
+
+/* everything that sits directly on the window lets that one tint through */
+.monaco-workbench > .monaco-grid-view,
+.monaco-workbench .part:is(.titlebar, .activitybar, .sidebar, .auxiliarybar, .panel, .statusbar, .editor, .banner),
+.monaco-workbench .part > :is(.content, .composite.title, .header-or-footer),
+.monaco-workbench .part.titlebar > .titlebar-container,
+.monaco-workbench .part:is(.sidebar, .auxiliarybar, .panel) :is(.pane, .pane-header, .monaco-list-rows, .split-view-view),
+.monaco-workbench .part.editor .editor-group-container,
+.monaco-workbench .part.editor .editor-group-container > :is(.title, .editor-container),
+.monaco-workbench .part.editor :is(.tabs-and-actions-container, .tabs-container > .tab, .breadcrumbs-control, .monaco-breadcrumbs),
+.monaco-workbench .part.editor .editor-instance > .monaco-editor,
+.monaco-workbench .part.editor .editor-instance > .monaco-editor > .overflow-guard > .margin,
+.monaco-workbench .part.editor .editor-instance > .monaco-editor > .overflow-guard > .monaco-scrollable-element > .monaco-editor-background,
+.monaco-workbench .part :is(.terminal-outer-container, .terminal-wrapper, .xterm, .xterm-viewport, .xterm-scrollable-element) { background-color: transparent !important; }
+
+/* keep the open tab and current line readable as light touches instead of solid blocks */
+.monaco-workbench .part.editor .tabs-container > .tab.active { background-color: color-mix(in srgb, var(--vscode-focusBorder) 20%, transparent) !important; }
+.monaco-workbench .monaco-editor .view-overlays .current-line { background-color: color-mix(in srgb, var(--vscode-focusBorder) 9%, transparent) !important; }

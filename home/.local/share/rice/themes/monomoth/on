@@ -1,0 +1,6 @@
+#!/bin/bash
+# after switching to MonoMoth
+L=$HOME/.local/share/plasma/shells/local.rice.lock; [ -e "$L" ] && [ ! -L "$L" ] || ln -sfn local.halo "$L"
+[ -x "$HOME/.local/bin/sync-lockscreen-wallpaper" ] && "$HOME/.local/bin/sync-lockscreen-wallpaper"
+[ -n "$RICE_TEST" ] || sudo -n /usr/local/libexec/rice-login halo 2>/dev/null
+exit 0

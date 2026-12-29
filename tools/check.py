@@ -11,7 +11,7 @@ for d, dirs, names in os.walk("."):
         if os.path.islink(p) or os.path.getsize(p) > 5_000_000: continue
         b = open(p, "rb").read()
         for m in BAD.findall(b): hits.append((p, "looks like a secret"))
-        if d.startswith(("./home/.config", "./extras")) and "/cava/shaders" not in d and MAIL.search(b): hits.append((p, "e-mail address"))
+        if d.startswith(("./home/.config", "./extras")) and "/cava/shaders" not in d and not d.endswith("/hyper-aero/fonts") and MAIL.search(b): hits.append((p, "e-mail address"))
         if me in b and b"\0" not in b[:8192]: hits.append((p, "home folder path"))
         if os.path.getsize(p) > 99_000_000: hits.append((p, "too big for GitHub"))
 for h in sorted(set(hits)): print("  PROBLEM:", *h)

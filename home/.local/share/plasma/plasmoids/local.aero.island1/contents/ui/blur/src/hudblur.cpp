@@ -43,7 +43,11 @@ private:
         QPainterPath p;
         const qreal l = m_x, e = m_x + m_w, r = qMin(m_r, m_h / 2), f = m_f;
         if (m_notch) {
-            Q_UNUSED(e); Q_UNUSED(f); const qreal t = 8, k = qMin(m_r, (m_h - t) / 2); p.addRoundedRect(QRectF(l, t, m_w, m_h - t), k, k); // a capsule
+            p.moveTo(l - f, 0); p.arcTo(l - 2 * f, 0, 2 * f, 2 * f, 90, -90);
+            p.lineTo(l, m_h - r); p.arcTo(l, m_h - 2 * r, 2 * r, 2 * r, 180, 90);
+            p.lineTo(e - r, m_h); p.arcTo(e - 2 * r, m_h - 2 * r, 2 * r, 2 * r, 270, 90);
+            p.lineTo(e, f); p.arcTo(e, 0, 2 * f, 2 * f, 180, -90);
+            p.closeSubpath();
         } else p.addRoundedRect(QRectF(l, m_y, m_w, m_h), r, r);
         const QRegion region(p.toFillPolygon().toPolygon());
         if (region.isEmpty()) return;

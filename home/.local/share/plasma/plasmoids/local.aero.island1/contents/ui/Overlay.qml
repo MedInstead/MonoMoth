@@ -16,7 +16,7 @@ Window {
     readonly property real fullH: 470
     signal dismissed()
 
-    width: 960; height: 520
+    width: 960; height: 500
     color: "transparent"
     flags: Qt.FramelessWindowHint
     visible: false
@@ -58,13 +58,13 @@ Window {
         anchors.fill: parent
         cx: win.mix(win.startX, win.width / 2)
         w: win.mix(win.from.width, win.fullW)
-        h: win.mix(44, win.fullH + 8)
+        h: win.mix(36, win.fullH)
         r: win.mix(18, 24)
-        f: win.mix(7, 16)
+        f: win.mix(0, 16)
     }
     Item {
         id: clipBox
-        x: shape.l; y: 8; width: shape.w; height: shape.h - 8
+        x: shape.l; width: shape.w; height: shape.h
         clip: true
         HoverHandler { id: area }
         MouseArea { anchors.fill: parent } // clicks on empty space inside must not close it

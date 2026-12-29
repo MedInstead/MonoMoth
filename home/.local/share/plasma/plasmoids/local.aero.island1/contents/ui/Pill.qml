@@ -11,7 +11,12 @@ Item {
     signal pressed()
     implicitWidth: c.implicitWidth + 12
     implicitHeight: 28
-    function sceneRect() { const w = pill.Window.window ? Math.max(pill.width + 18, 60) : 150; return Qt.rect((Screen.width - w) / 2, 8, w, 36) }
+    function sceneRect() { const w = pill.Window.window ? Math.max(pill.width + 18, 60) : 150; return Qt.rect((Screen.width - w) / 2, 0, w, 36) }
+    // "Attach to Top Edge": the pill's own panel is docked to the edge, or floats below it. A long panel that also holds other things is left alone.
+    readonly property var bar: pill.Window.window
+    function dock() { if (bar && bar.floating !== undefined && bar.lengthMode === 1 && bar.floating === attached) bar.floating = !attached }
+    onBarChanged: Qt.callLater(dock)
+    onAttachedChanged: Qt.callLater(dock)
     Rectangle { anchors { fill: parent; topMargin: 3; bottomMargin: 3 } radius: height / 2; color: A.sky; opacity: m.containsMouse && !pill.covered ? 0.22 : 0; Behavior on opacity { NumberAnimation { duration: 140 } } }
     PillContent { id: c; anchors.centerIn: parent; hud: pill.hud; unread: pill.unread; lure: m.containsMouse ? m.mouseX - x : -1; opacity: pill.covered ? 0 : 1; still: pill.covered }
     MouseArea {

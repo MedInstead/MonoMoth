@@ -52,7 +52,7 @@ Window {
             item.window = win; item.mask = true;
             item.active = Qt.binding(() => win.hud.blur && win.ground.a < 1);
             item.notch = Qt.binding(() => !win.floating);
-            item.x = Qt.binding(() => box.x); item.y = Qt.binding(() => win.floating ? box.y : 0); item.width = Qt.binding(() => box.width); item.height = Qt.binding(() => win.floating ? box.height : shape.h);
+            item.x = Qt.binding(() => box.x); item.y = Qt.binding(() => box.y); item.width = Qt.binding(() => box.width); item.height = Qt.binding(() => box.height);
             item.radius = Qt.binding(() => win.floating ? 16 : shape.r); item.flare = Qt.binding(() => shape.f);
         }
     }
@@ -63,16 +63,16 @@ Window {
         fill: win.ground
         cx: win.mix(win.width / 2 + win.from.x + win.from.width / 2 - Screen.width / 2, win.width / 2)
         w: win.mix(win.from.width, win.cardW)
-        h: win.mix(44, win.fullH + 8)
-        r: win.mix(18, 20)
+        h: win.mix(36, win.fullH)
+        r: win.mix(18, 20); f: win.mix(0, 14)
     }
     Rectangle { visible: win.floating; anchors.fill: box; radius: 16; gradient: Gloss { c: A.glass(Math.max(0.86, win.ground.a)) } border { width: 1; color: A.edge } opacity: win.p }
     Item {
         id: box
         x: win.floating ? (win.width - win.cardW) / 2 : shape.l
-        y: win.floating ? win.floatY - 12 * (1 - win.p) : 8
+        y: win.floating ? win.floatY - 12 * (1 - win.p) : 0
         width: win.floating ? win.cardW : shape.w
-        height: win.floating ? win.fullH : shape.h - 8
+        height: win.floating ? win.fullH : shape.h
         clip: true
         HoverHandler { id: area }
         PillContent { visible: !win.floating && opacity > 0; anchors.horizontalCenter: parent.horizontalCenter; y: 4; hud: win.hud; unread: win.unread; opacity: Math.max(0, 1 - win.p * 4) }

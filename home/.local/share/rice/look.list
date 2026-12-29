@@ -40,4 +40,5 @@ keys .config/kwinrc ^org\.kde\.kdecoration2$
 keys .config/kwinrc ^Script-hud-desktop-drop$
 keys .config/kcminputrc ^Mouse$ ^cursor(Theme|Size)$
 keys .config/konsolerc ^Desktop\sEntry$ ^DefaultProfile$
+keys .config/dolphinrc ^General$ ^ShowStatusBar$
 keys .config/btop/btop.conf ^$ ^(color_theme|theme_background)$

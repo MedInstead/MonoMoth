@@ -2,7 +2,7 @@
 Everything is made from the same palette the widgets use, for any accent, by day or by night."""
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import aero_tint
+import aero_tint, kv_glass
 HOME = os.path.expanduser("~"); DATA = os.path.join(HOME, ".local/share"); AERO = os.path.join(HOME, ".config/hyper-aero")
 VIDEO = "luisbocanegra.smart.video.wallpaper.reborn"
 
@@ -319,12 +319,14 @@ def kvantum(accent, mode):
         r, g, b = rgb("#" + c); l = (r + g + b) / 765
         if c.lower() in ("727274", "15539e"): return p["sel"] + a
         if max(r, g, b) - min(r, g, b) > 24: return (p["accent"] if b >= r else p["bad"])[-7:] + a
-        return mix(dark, light, l if night else 1 - l) + a
+        t = l if night else 1 - l; mid = mix(p["win"], p["sky"], .30 if night else .45)  # blue halfway, not gray
+        return (mix(dark, mid, t / .4) if t < .4 else mix(mid, light, (t - .4) / .6)) + a
     fix = lambda t: re.sub(r"#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?\b", one, t)
     conf = re.sub(r"(?m)^([\w.]*color)=white$", r"\1=#ffffff", open(src + ".kvconfig", encoding="utf-8").read()); conf = re.sub(r"(?m)^([\w.]*color)=black$", r"\1=#000000", conf); conf = fix(conf)
     conf = re.sub(r"(?m)^(highlight\.text\.color)=.*$", r"\1=#ffffff", conf)
     if not night: conf = re.sub(r"(?m)^reduce_window_opacity=.*$", "reduce_window_opacity=35", conf)
-    write(f"{HOME}/.config/Kvantum/AeroClear/AeroClear.kvconfig", conf); write(f"{HOME}/.config/Kvantum/AeroClear/AeroClear.svg", fix(open(src + ".svg", encoding="utf-8").read())); return True
+    conf, art = kv_glass.style(conf, fix(re.sub(r"#fff\b", "#ffffff", open(src + ".svg", encoding="utf-8").read())), p, night, mix)
+    write(f"{HOME}/.config/Kvantum/AeroClear/AeroClear.kvconfig", conf); write(f"{HOME}/.config/Kvantum/AeroClear/AeroClear.svg", art); return True
 def apply_programs(accent, mode):
     if kvantum(accent, mode):
         r = sh("qdbus6"); busy = any(l.strip().startswith("/dolphin/Dolphin_") for n in (r.stdout.split() if r else []) if n.startswith("org.kde.dolphin-") for l in (getattr(sh("qdbus6", n), "stdout", "") or "").splitlines())

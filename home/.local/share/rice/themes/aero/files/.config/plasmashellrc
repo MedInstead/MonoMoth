@@ -11,7 +11,7 @@ shell=org.kde.plasma.desktop
 thickness=36
 
 [PlasmaViews][Panel 300]
-floating=1
+floating=0
 panelLengthMode=1
 shell=org.kde.plasma.desktop
 

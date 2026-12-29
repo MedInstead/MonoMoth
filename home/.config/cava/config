@@ -1,0 +1,9 @@
+[general]
+bar_width = 2
+bar_spacing = 1
+
+[color]
+gradient = 1
+gradient_color_1 = '#5a5754'
+gradient_color_2 = '#a09b92'
+gradient_color_3 = '#f2eee4'

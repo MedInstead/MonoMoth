@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Adjust color vibrance/saturation for the entire desktop",
+        "EnabledByDefault": false,
+        "License": "GPL-2.0+",
+        "Name": "Vibrance"
+    },
+    "X-KDE-ConfigModule": "vibrance_config"
+}

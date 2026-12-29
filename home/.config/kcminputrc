@@ -1,0 +1,6 @@
+[Libinput][1739][52781][SYNA2BA6:00 06CB:CE2D Touchpad]
+NaturalScroll=true
+ScrollFactor=0.3
+
+[Mouse]
+cursorTheme=Bibata-Modern-Ice

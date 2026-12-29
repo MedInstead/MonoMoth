@@ -1,0 +1,22 @@
+{
+  "logo": { "type": "file", "source": "~/.config/fastfetch/art/skull.txt", "color": { "1": "white" }, "padding": { "left": 2, "right": 4 } },
+  "display": {
+    "separator": " : ",
+    "color": { "keys": "bright_black", "output": "white", "separator": "bright_black" },
+    "bar": { "char": { "elapsed": "|", "total": "." }, "border": { "left": "[", "right": "]" }, "width": 18, "color": { "elapsed": "bright_white", "total": "bright_black", "border": "bright_black" } },
+    "percent": { "type": ["num", "bar"], "color": { "green": "white", "yellow": "yellow", "red": "red" } }
+  },
+  "modules": [
+    "break", "break",
+    { "type": "custom", "format": "{#bright_black}// TERMINAL_LINK : {#bright_white}ESTABLISHED" },
+    "break",
+    { "type": "host", "key": "UNIT    ", "format": "{version}" },
+    { "type": "os", "key": "SYSTEM  ", "format": "{name}" },
+    { "type": "kernel", "key": "KERNEL  ", "format": "{release}" },
+    { "type": "uptime", "key": "UPTIME  " },
+    { "type": "memory", "key": "MEMORY  ", "format": "{percentage-bar} {percentage}" },
+    { "type": "disk", "key": "STORAGE ", "folders": "/", "format": "{size-percentage-bar} {size-percentage}" },
+    { "type": "battery", "key": "BATTERY ", "format": "{capacity-bar} {capacity}" },
+    { "type": "command", "key": "STATUS  ", "text": "n=$(systemctl --failed --no-legend --plain | wc -l); [ $n = 0 ] && echo ALL_SYSTEMS_NOMINAL || echo \"$n SERVICE(S) FAILED\"" }
+  ]
+}

@@ -1,0 +1,2 @@
+{ "KPackageStructure": "KWin/Script", "X-Plasma-API": "javascript", "X-Plasma-MainScript": "code/main.js",
+  "KPlugin": { "Id": "hud-desktop-drop", "Name": "HUD Desktop Drop", "Description": "Drop a dragged window on a numeral of the HUD Desktop Switcher to move it there", "Version": "1.0", "License": "GPL", "EnabledByDefault": false } }

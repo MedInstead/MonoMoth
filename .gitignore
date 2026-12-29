@@ -1,0 +1,4 @@
+.new.*
+__pycache__/
+*.pyc
+build/

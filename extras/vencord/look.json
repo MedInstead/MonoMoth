@@ -1,0 +1,21 @@
+{
+  "useQuickCss": true,
+  "transparent": true,
+  "frameless": false,
+  "themeLinks": [],
+  "enabledThemes": [],
+  "plugins": {
+    "ClientTheme": {
+      "enabled": true,
+      "color": "313338"
+    },
+    "USRBG": {
+      "enabled": true,
+      "voiceBackground": true,
+      "nitroFirst": true
+    },
+    "FixDiscordCss": {
+      "enabled": true
+    }
+  }
+}

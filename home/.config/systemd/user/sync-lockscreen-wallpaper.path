@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch KDE desktop wallpaper changes for lock screen sync
+
+[Path]
+PathChanged=%h/.config/plasma-org.kde.plasma.desktop-appletsrc
+Unit=sync-lockscreen-wallpaper.service
+
+[Install]
+WantedBy=default.target

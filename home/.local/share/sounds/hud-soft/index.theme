@@ -1,0 +1,8 @@
+[Sound Theme]
+Name=HUD Soft
+Comment=Ocean with a softer volume tick
+Inherits=ocean
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

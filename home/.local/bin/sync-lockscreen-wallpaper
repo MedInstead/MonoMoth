@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Keep KDE Plasma lock screen wallpaper synced with the active desktop wallpaper."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+CONFIG_DIR = Path.home() / ".config"
+APPLETS_RC = CONFIG_DIR / "plasma-org.kde.plasma.desktop-appletsrc"
+LOCKER_RC = CONFIG_DIR / "kscreenlockerrc"
+SVWR_PLUGIN = "luisbocanegra.smart.video.wallpaper.reborn"
+
+
+def parse_ini_sections(text: str) -> list[tuple[str | None, list[str]]]:
+    """Parse KDE-style INI text preserving exact case, escaping, and key order."""
+    sections: list[tuple[str | None, list[str]]] = []
+    header: str | None = None
+    lines: list[str] = []
+
+    for line in text.splitlines():
+        if line.startswith("[") and line.endswith("]"):
+            if header is not None or lines:
+                sections.append((header, lines))
+            header = line
+            lines = []
+        else:
+            lines.append(line)
+
+    if header is not None or lines:
+        sections.append((header, lines))
+    return sections
+
+
+def lines_to_dict(lines: list[str]) -> dict[str, str]:
+    data: dict[str, str] = {}
+    for line in lines:
+        if "=" in line and not line.lstrip().startswith("#"):
+            k, v = line.split("=", 1)
+            data[k] = v
+    return data
+
+
+def get_current_activity() -> str | None:
+    try:
+        out = subprocess.check_output(
+            [
+                "qdbus6",
+                "org.kde.ActivityManager",
+                "/ActivityManager/Activities",
+                "org.kde.ActivityManager.Activities.CurrentActivity",
+            ],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=2,
+        ).strip()
+        return out or None
+    except Exception:
+        return None
+
+
+def pick_desktop_containment(
+    sections: list[tuple[str | None, list[str]]],
+) -> tuple[str, str] | None:
+    """Return (containment_id, wallpaper_plugin) for the active desktop containment."""
+    candidates: list[tuple[int, str, str]] = []
+    current_activity = get_current_activity()
+
+    for header, lines in sections:
+        if not header:
+            continue
+        m = re.match(r"^\[Containments\]\[(\d+)\]$", header)
+        if not m:
+            continue
+        props = lines_to_dict(lines)
+        if props.get("location") != "0":
+            continue
+        if props.get("plugin") not in ("org.kde.plasma.folder", "org.kde.plasma.desktop"):
+            continue
+        plugin = props.get("wallpaperplugin", "").strip()
+        if not plugin:
+            continue
+
+        screen = props.get("lastScreen", "999")
+        activity = props.get("activityId", "")
+        score = 0
+        if current_activity and activity == current_activity:
+            score += 10
+        elif activity:
+            score += 5
+        if screen == "0":
+            score += 2
+        candidates.append((score, m.group(1), plugin))
+
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: (-item[0], int(item[1])))
+    _, cid, plugin = candidates[0]
+    return cid, plugin
+
+
+def filter_svwr_general(props: dict[str, str]) -> dict[str, str]:
+    """Ensure the lock screen plays the exact active video from SVWR."""
+    filtered = {k: v for k, v in props.items() if k != "LastVideoPosition"}
+    last_video = filtered.get("LastVideo", "").strip()
+    raw_urls = filtered.get("VideoUrls", "").strip()
+
+    if last_video and raw_urls:
+        try:
+            videos = json.loads(raw_urls)
+            if isinstance(videos, list):
+                match = next(
+                    (
+                        v
+                        for v in videos
+                        if isinstance(v, dict) and v.get("filename") == last_video
+                    ),
+                    None,
+                )
+                if match is not None:
+                    active = dict(match)
+                    active["enabled"] = True
+                    active["loop"] = True
+                    filtered["VideoUrls"] = json.dumps([active], separators=(",", ":"))
+        except json.JSONDecodeError:
+            pass
+
+    return filtered
+
+
+def sync_wallpaper() -> bool:
+    """Sync active desktop wallpaper to kscreenlockerrc. Returns True if changed."""
+    if not APPLETS_RC.is_file():
+        return False
+
+    applets_sections = parse_ini_sections(APPLETS_RC.read_text(encoding="utf-8", errors="replace"))
+    picked = pick_desktop_containment(applets_sections)
+    if picked is None:
+        return False
+    cid, plugin = picked
+
+    # Collect all wallpaper config groups for this containment & active plugin
+    prefix = f"[Containments][{cid}][Wallpaper][{plugin}]"
+    new_wp_sections: dict[str, dict[str, str]] = {}
+    for header, lines in applets_sections:
+        if not header or not header.startswith(prefix):
+            continue
+        suffix = header[len(prefix) :]
+        if suffix and not suffix.startswith("["):
+            continue
+        props = lines_to_dict(lines)
+        if plugin == SVWR_PLUGIN and suffix == "[General]":
+            props = filter_svwr_general(props)
+        target_header = f"[Greeter][Wallpaper][{plugin}]{suffix}"
+        new_wp_sections[target_header] = props
+
+    # Read existing kscreenlockerrc
+    locker_text = LOCKER_RC.read_text(encoding="utf-8", errors="replace") if LOCKER_RC.is_file() else ""
+    locker_sections = parse_ini_sections(locker_text)
+
+    # Extract existing wallpaper state so we can avoid no-op writes
+    existing_plugin: str | None = None
+    existing_wp_sections: dict[str, dict[str, str]] = {}
+    other_sections: list[tuple[str | None, list[str]]] = []
+    greeter_found = False
+
+    for header, lines in locker_sections:
+        if header is None:
+            other_sections.append((header, lines))
+            continue
+        if header == "[Greeter]":
+            greeter_found = True
+            updated_lines: list[str] = []
+            for line in lines:
+                if line.startswith("WallpaperPlugin="):
+                    existing_plugin = line.split("=", 1)[1].strip()
+                else:
+                    updated_lines.append(line)
+            updated_lines.append(f"WallpaperPlugin={plugin}")
+            other_sections.append((header, updated_lines))
+        elif header.startswith("[Greeter][Wallpaper]["):
+            props = lines_to_dict(lines)
+            if header == f"[Greeter][Wallpaper][{SVWR_PLUGIN}][General]":
+                props = {k: v for k, v in props.items() if k != "LastVideoPosition"}
+            existing_wp_sections[header] = props
+        else:
+            other_sections.append((header, lines))
+
+    if not greeter_found:
+        other_sections.append(("[Greeter]", [f"WallpaperPlugin={plugin}"]))
+
+    # Compare normalized state (ignoring SVWR LastVideoPosition)
+    if existing_plugin == plugin and existing_wp_sections == new_wp_sections:
+        return False
+
+    # Build output preserving all unrelated sections
+    out_sections: list[tuple[str | None, list[str]]] = []
+    for header, lines in other_sections:
+        out_sections.append((header, [l for l in lines if l != ""]))
+
+    for target_header in sorted(new_wp_sections.keys()):
+        props = new_wp_sections[target_header]
+        prop_lines = [f"{k}={props[k]}" for k in sorted(props.keys())]
+        out_sections.append((target_header, prop_lines))
+
+    blocks: list[str] = []
+    for header, lines in out_sections:
+        if header is None:
+            if lines:
+                blocks.append("\n".join(lines))
+        else:
+            blocks.append("\n".join([header, *lines]))
+    new_text = "\n\n".join(blocks) + "\n"
+
+    # Atomic write with original permissions preserved
+    mode = LOCKER_RC.stat().st_mode if LOCKER_RC.exists() else 0o600
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix=".kscreenlockerrc.", dir=CONFIG_DIR)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as tmp:
+            tmp.write(new_text)
+        os.chmod(tmp_path, mode)
+        os.replace(tmp_path, LOCKER_RC)
+    except Exception:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
+
+    return True
+
+
+if __name__ == "__main__":
+    changed = sync_wallpaper()
+    if "--verbose" in sys.argv:
+        print("updated" if changed else "already in sync")

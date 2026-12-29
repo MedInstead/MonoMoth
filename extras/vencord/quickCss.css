@@ -1,0 +1,33 @@
+/* Make main app layers transparent */
+body,
+#app-mount,
+.app__160d8,
+.bg__960e4,
+.layer__960e4,
+.standardSidebarView__23e6b,
+.contentRegion__23e6b,
+.sidebarRegionScroller__23e6b,
+.chat_f75fb0,
+.content_f75fb0,
+.wrapper_ef3116,
+.scroller_ef3116,
+.privateChannels__35e86,
+.scroller__99e7c,
+.container_c8ffbb,
+.members_c8ffbb,
+.member_c8ffbb {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Subtle dark tint for readability over blurred wallpapers */
+#app-mount {
+    background-color: rgba(15, 15, 20, 0.45) !important;
+}
+
+/* Slightly darker panels for sidebars and chat input */
+.sidebar_c48ade,
+.wrapper_ef3116,
+.channelTextArea_f75fb0 {
+    background-color: rgba(10, 10, 14, 0.35) !important;
+}

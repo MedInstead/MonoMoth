@@ -1,0 +1,57 @@
+#!/bin/bash
+set -e
+
+KWINRC="$HOME/.config/kwinrc"
+
+get_saturation() {
+    local val
+    val=$(kreadconfig6 --file kwinrc --group Effect-vibrance --key Saturation 2>/dev/null)
+    if [ -z "$val" ]; then
+        echo "100"
+    else
+        awk -v v="$val" 'BEGIN { printf "%d\n", v * 100 }'
+    fi
+}
+
+set_saturation() {
+    local pct="$1"
+    if [ "$pct" -lt 0 ] || [ "$pct" -gt 200 ]; then
+        echo "Error: value must be between 0 and 200" >&2
+        exit 1
+    fi
+    local val
+    val=$(awk -v p="$pct" 'BEGIN { printf "%.4f", p / 100 }')
+
+    kwriteconfig6 --file kwinrc --group Effect-vibrance --key Saturation "$val"
+    kwriteconfig6 --file kwinrc --group Plugins --key vibranceEnabled true
+    qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect vibrance 2>/dev/null || true
+    if ! qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.isEffectLoaded vibrance 2>/dev/null | grep -q true; then
+        qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect vibrance >/dev/null 2>&1 || true
+    fi
+}
+
+case "${1:-}" in
+    "")
+        echo "Vibrance: $(get_saturation)%"
+        ;;
+    -h|--help)
+        echo "Usage: vibrance-ctl [PERCENTAGE]"
+        echo ""
+        echo "  PERCENTAGE  Saturation level 0-200 (100 = normal, 150 = vibrant)"
+        echo ""
+        echo "  Without arguments, shows current value."
+        echo ""
+        echo "Examples:"
+        echo "  vibrance-ctl 130    # Slightly more vibrant"
+        echo "  vibrance-ctl 150    # Noticeably more vibrant"
+        echo "  vibrance-ctl 100    # Reset to normal"
+        ;;
+    *)
+        if ! [[ "$1" =~ ^[0-9]+$ ]]; then
+            echo "Error: expected a number 0-200" >&2
+            exit 1
+        fi
+        set_saturation "$1"
+        echo "Vibrance set to $1%"
+        ;;
+esac

@@ -1,0 +1,6 @@
+[Unit]
+Description=Sync KDE lock screen wallpaper with active desktop wallpaper
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sync-lockscreen-wallpaper

@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": { "Id": "local.halo.splash", "Name": "Halo", "Description": "Loading screen matching the Halo login and lock screens", "License": "GPL-2.0-or-later", "Version": "1" },
+    "X-Plasma-APIVersion": "2"
+}

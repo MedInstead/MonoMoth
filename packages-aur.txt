@@ -1,0 +1,1 @@
+kwin-effects-better-blur-dx visual-studio-code-bin zen-browser-bin

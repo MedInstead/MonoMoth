@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": { "Id": "local.halo", "Name": "Halo lock screen", "Description": "Only the lock screen; everything else comes from the normal desktop shell", "License": "GPL-2.0-or-later", "Version": "1" },
+    "X-Plasma-APIVersion": "2"
+}

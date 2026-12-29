@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": { "Id": "local.hudtray3", "Name": "Moth Tray", "Description": "Pinned icons and a drawer for the rest, in front of the system tray, which keeps running underneath", "Icon": "preferences-desktop-notification", "License": "GPL-2.0-or-later", "Version": "3" },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

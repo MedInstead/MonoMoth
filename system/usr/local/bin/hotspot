@@ -1,0 +1,80 @@
+#!/bin/bash
+# hotspot on|off|toggle|status|qr - share internet over Wi-Fi while staying connected to Wi-Fi
+# Uses hostapd + dnsmasq on a virtual adapter (ap0). Settings: /etc/hotspot/settings
+AP=ap0; NET=10.42.77; RUN=/run/hotspot; SET=/etc/hotspot/settings
+export LC_ALL=C.UTF-8 PATH=/usr/bin:/bin
+is_on(){ systemctl is-active -q hotspot-ap && systemctl is-active -q hotspot-dhcp; }
+load(){ SSID=$(sed -n 's/^SSID=//p' $SET 2>/dev/null); PASS=$(sed -n 's/^PASSWORD=//p' $SET 2>/dev/null); }
+fw(){ # -I adds, -D removes; rules only match the hotspot adapter/subnet
+  local t r; while read -r t r; do
+    if [ "$1" = -I ]; then iptables -w -t $t -C $r 2>/dev/null || iptables -w -t $t -I $r
+    else while iptables -w -t $t -D $r 2>/dev/null; do :; done; fi
+  done <<R
+filter INPUT -i $AP -p udp --dport 67 -j ACCEPT
+filter INPUT -i $AP -p udp --dport 53 -j ACCEPT
+filter INPUT -i $AP -p tcp --dport 53 -j ACCEPT
+filter FORWARD -i $AP -j ACCEPT
+filter FORWARD -o $AP -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+nat POSTROUTING -s $NET.0/24 ! -o $AP -j MASQUERADE
+R
+}
+down(){
+  systemctl stop hotspot-dhcp hotspot-ap 2>/dev/null; systemctl reset-failed hotspot-dhcp hotspot-ap 2>/dev/null
+  fw -D; [ -f $RUN/ip_forward ] && sysctl -qw net.ipv4.ip_forward="$(cat $RUN/ip_forward)"
+  iw dev $AP del 2>/dev/null; rm -f $RUN/ip_forward $RUN/hostapd.conf; true
+}
+fail(){ echo "$1"; down; return 1; }
+up(){
+  local wifi freq ch=6
+  wifi=$(iw dev | awk -v a=$AP '$1=="Interface"&&$2!=a{print $2;exit}')
+  [ -n "$wifi" ] || { echo "No Wi-Fi card found."; return 1; }
+  freq=$(iw dev "$wifi" link | awk '/freq:/{print int($2)}')
+  if [ -n "$freq" ]; then
+    [ "$freq" -lt 2480 ] || { echo "Your Wi-Fi is on 5 GHz, where this card can't run a hotspot. Connect to a 2.4 GHz network first."; return 1; }
+    ch=$(( (freq - 2407) / 5 ))
+  fi
+  down; load
+  [ -n "$SSID" ] && [ ${#PASS} -ge 8 ] || { echo "Set SSID and an 8+ character PASSWORD in $SET."; return 1; }
+  install -d -m 700 $RUN
+  iw dev "$wifi" interface add $AP type __ap || { fail "Could not create the hotspot adapter."; return 1; }
+  ip link set dev $AP address "$(sed -E 's/^../02/' /sys/class/net/$wifi/address)" || { fail "Could not set up the hotspot adapter."; return 1; }
+  (umask 077; cat > $RUN/hostapd.conf <<C
+interface=$AP
+driver=nl80211
+ssid=$SSID
+hw_mode=g
+channel=$ch
+ieee80211n=1
+wmm_enabled=1
+auth_algs=1
+wpa=2
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+wpa_passphrase=$PASS
+C
+)
+  systemd-run -q --unit=hotspot-ap hostapd $RUN/hostapd.conf || { fail "The hotspot could not start."; return 1; }
+  for _ in $(seq 20); do iw dev $AP info 2>/dev/null | grep -q channel && break; sleep 0.25; done
+  iw dev $AP info 2>/dev/null | grep -q channel || { fail "The hotspot could not start. Details: journalctl -u hotspot-ap"; return 1; }
+  ip addr replace $NET.1/24 dev $AP
+  sysctl -n net.ipv4.ip_forward > $RUN/ip_forward; sysctl -qw net.ipv4.ip_forward=1
+  fw -I
+  systemd-run -q --unit=hotspot-dhcp dnsmasq --keep-in-foreground --conf-file=/dev/null --interface=$AP --except-interface=lo --bind-interfaces \
+    --dhcp-range=$NET.10,$NET.200,12h --dhcp-leasefile=$RUN/leases --dhcp-authoritative || { fail "Could not start address sharing."; return 1; }
+  sleep 0.7; is_on || { fail "The hotspot stopped unexpectedly. Details: journalctl -u hotspot-ap -u hotspot-dhcp"; return 1; }
+  echo "Hotspot is on (channel $ch)."
+}
+info(){ load; echo "Name: $SSID"; echo "Password: $PASS"; }
+cmd=${1:-status}; [ "$cmd" = toggle ] && { is_on && cmd=off || cmd=on; }
+case $cmd in
+  on|off)
+    if [ "$(id -u)" -ne 0 ]; then
+      out=$(pkexec /usr/local/bin/hotspot $cmd 2>&1); rc=$?
+      [ $rc = 0 ] && [ $cmd = on ] && out="$out"$'\n'"$(info)"
+      echo "$out"; [ -t 1 ] || notify-send -a Hotspot -i network-wireless-hotspot "Wi-Fi hotspot" "$out"; exit $rc
+    fi
+    if [ $cmd = on ]; then up; else down; echo "Hotspot is off."; fi ;;
+  status) if is_on; then echo "Hotspot is on."; info; echo "Connected devices: $(iw dev $AP station dump | grep -c ^Station)"; else echo "Hotspot is off."; fi ;;
+  qr) load; qrencode -t ansiutf8 "WIFI:T:WPA;S:$SSID;P:$PASS;;" ;;
+  *) echo "Usage: hotspot on|off|toggle|status|qr"; exit 2 ;;
+esac

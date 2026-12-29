@@ -1,0 +1,7 @@
+module NowPlaying.Native
+linktarget nowplayingvisualizer
+optional plugin nowplayingvisualizer
+classname NowPlaying_NativePlugin
+typeinfo nowplayingvisualizer.qmltypes
+prefer :/qt/qml/NowPlaying/Native/
+

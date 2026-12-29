@@ -1,0 +1,3 @@
+{ "KPackageStructure": "Plasma/Applet",
+  "KPlugin": { "Id": "local.hotspot", "Name": "Wi-Fi Hotspot", "Description": "Share internet while staying connected to Wi-Fi", "Icon": "network-wireless-hotspot", "Category": "System Information", "Version": "1.0", "EnabledByDefault": true },
+  "X-Plasma-API-Minimum-Version": "6.0", "X-Plasma-NotificationArea": "true", "X-Plasma-NotificationAreaCategory": "Hardware" }

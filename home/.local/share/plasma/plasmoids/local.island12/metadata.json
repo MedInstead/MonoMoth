@@ -1,0 +1,3 @@
+{ "KPackageStructure": "Plasma/Applet",
+  "KPlugin": { "Id": "local.island12", "Name": "HUD Island", "Description": "Expandable control center: media, quick settings, clipboard, notifications, system, tools and calendar", "Icon": "view-more-horizontal-symbolic", "Category": "System Information", "Version": "3.9", "EnabledByDefault": true },
+  "X-Plasma-API-Minimum-Version": "6.0" }

@@ -1,0 +1,19 @@
+[Notification Messages]
+klipperClearHistoryAskAgain=false
+
+[PlasmaViews][Panel 187]
+floating=0
+panelOpacity=0
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 187][Defaults]
+thickness=32
+
+[PlasmaViews][Panel 197]
+floating=0
+panelOpacity=0
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 197][Defaults]
+thickness=38
+

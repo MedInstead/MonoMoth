@@ -1,0 +1,66 @@
+# What gets saved, relative to your home folder. One per line; lines starting with ! are left out.
+# --- KDE settings
+.config/kdeglobals
+.config/kwinrc
+.config/plasmarc
+.config/plasmashellrc
+.config/plasma-org.kde.plasma.desktop-appletsrc
+.config/kactivitymanagerdrc
+.config/kglobalshortcutsrc
+.config/kscreenlockerrc
+.config/ksplashrc
+.config/kcminputrc
+.config/kxkbrc
+.config/konsolerc
+.config/dolphinrc
+.config/plasmaparc
+.config/plasma-localerc
+.config/plasma-workspace/env
+.config/panel-colorizer
+.config/systemd/user/sync-lockscreen-wallpaper.path
+.config/systemd/user/sync-lockscreen-wallpaper.service
+.config/systemd/user/plasma-dolphin.service.d
+.config/systemd/user/plasma-kwin_wayland.service.d
+.config/systemd/user/plasma-plasmashell.service.d
+# --- GTK apps
+.config/gtk-3.0
+!.config/gtk-3.0/bookmarks
+.config/gtk-4.0
+.config/xsettingsd
+.gtkrc-2.0
+# --- terminal
+.config/fish/config.fish
+.config/fish/ash-bone.fish
+.config/fish/conf.d/halo-lock.fish
+.config/fastfetch
+.config/btop
+.config/bat
+.config/cava
+.config/micro/settings.json
+.config/cool-retro-term
+.local/share/konsole
+# --- apps
+.config/Kvantum
+.config/Code/User/settings.json
+.config/Code/User/glass.css
+.local/share/vscode-glass/apply.sh
+.local/share/vscode-glass/undo.sh
+.local/share/vscode-glass/patch.py
+# --- themes, widgets, icons, sounds
+.local/share/plasma/plasmoids
+.local/share/plasma/desktoptheme
+.local/share/plasma/look-and-feel
+.local/share/plasma/shells
+.local/share/plasma/wallpapers
+.local/share/kwin
+.local/share/color-schemes
+.local/share/aurorae
+.local/share/sounds
+.local/share/hud-osd
+.local/share/icons/Bibata-Modern-Ice
+.local/share/icons/yet-another-monochrome-icon-set
+.local/bin/sync-lockscreen-wallpaper
+.local/bin/vibrance-ctl
+# --- wallpapers in use (GitHub refuses files over 100 MB, so the unused 111 MB one stays out)
+Videos/Wallpapers
+!Videos/Wallpapers/synthwave-dreamwave-girl.mp4

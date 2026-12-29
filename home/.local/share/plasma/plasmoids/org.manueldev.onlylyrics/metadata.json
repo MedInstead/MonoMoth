@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "ManuelDev (joker627)"
+            }
+        ],
+        "Category": "Multimedia",
+        "Description": "Real-time karaoke-style synced lyrics widget for KDE Plasma 6",
+        "Icon": "only-lyrics",
+        "Id": "org.manueldev.onlylyrics",
+        "Name": "Only Lyrics",
+        "Version": "1.3.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

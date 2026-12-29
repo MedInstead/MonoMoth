@@ -3,10 +3,13 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import "Lang.js" as L
+import "Tint.js" as Tint
 
 Scope {
     id: rd
     property var pal
+    property string accent: "blue"
+    function ti(c) { return Tint.color(c, accent) } // a blue of the original in the chosen look
     property bool night: false
     property string scripts: ""
     property bool playing: false
@@ -161,9 +164,9 @@ Scope {
                 width: rd.ring * 2 + rd.orb + 14
                 height: width
                 radius: width / 2
-                color: rd.night ? Qt.rgba(0.04, 0.08, 0.16, 0.55) : Qt.rgba(1, 1, 1, 0.32)
+                color: rd.night ? Qt.alpha(rd.ti("#0a1429"), 0.55) : Qt.rgba(1, 1, 1, 0.32)
                 border.width: 1
-                border.color: rd.night ? Qt.rgba(0.43, 0.83, 1, 0.45) : Qt.rgba(1, 1, 1, 0.85)
+                border.color: rd.night ? Qt.alpha(rd.ti("#6fd3ff"), 0.45) : Qt.rgba(1, 1, 1, 0.85)
                 Rectangle {
                     anchors.centerIn: parent
                     width: rd.ring * 2 - rd.orb - 10
@@ -171,7 +174,7 @@ Scope {
                     radius: width / 2
                     color: "transparent"
                     border.width: 1
-                    border.color: rd.night ? Qt.rgba(0.43, 0.83, 1, 0.25) : Qt.rgba(1, 1, 1, 0.6)
+                    border.color: rd.night ? Qt.alpha(rd.ti("#6fd3ff"), 0.25) : Qt.rgba(1, 1, 1, 0.6)
                 }
                 Rectangle {
                     x: parent.width * 0.2
@@ -202,7 +205,7 @@ Scope {
                     var cy = height / 2
                     var r1 = rd.ring - rd.orb / 2 - 4
                     var r2 = rd.ring + rd.orb / 2 + 6
-                    var col = Qt.color(rd.pal ? rd.pal.glow : "#3d9be9")
+                    var col = Qt.color(rd.pal ? rd.pal.glow : rd.ti("#3d9be9"))
                     c.beginPath()
                     c.arc(cx, cy, r2, mid - span, mid + span, false)
                     c.arc(cx, cy, r1, mid + span, mid - span, true)
@@ -245,11 +248,11 @@ Scope {
                         anchors.fill: parent
                         radius: width / 2
                         border.width: 1
-                        border.color: slot.lit ? "#ffffff" : (rd.night ? Qt.rgba(0.43, 0.83, 1, 0.6) : Qt.rgba(0.05, 0.19, 0.55, 0.45))
+                        border.color: slot.lit ? "#ffffff" : (rd.night ? Qt.alpha(rd.ti("#6fd3ff"), 0.6) : Qt.alpha(rd.ti("#0b308c"), 0.45))
                         gradient: Gradient {
-                            GradientStop { position: 0.0; color: slot.lit ? (rd.pal ? Qt.lighter(rd.pal.glow, 1.3) : "#8cc6f5") : (rd.night ? "#38558a" : "#ffffff") }
-                            GradientStop { position: 0.5; color: slot.lit ? (rd.pal ? rd.pal.glow : "#3d9be9") : (rd.night ? "#263d6c" : "#e6f0fb") }
-                            GradientStop { position: 1.0; color: slot.lit ? (rd.pal ? rd.pal.accent : "#1446c2") : (rd.night ? "#1b2e5a" : "#c4dcf4") }
+                            GradientStop { position: 0.0; color: slot.lit ? (rd.pal ? Qt.lighter(rd.pal.glow, 1.3) : rd.ti("#8cc6f5")) : (rd.night ? rd.ti("#38558a") : "#ffffff") }
+                            GradientStop { position: 0.5; color: slot.lit ? (rd.pal ? rd.pal.glow : rd.ti("#3d9be9")) : (rd.night ? rd.ti("#263d6c") : rd.ti("#e6f0fb")) }
+                            GradientStop { position: 1.0; color: slot.lit ? (rd.pal ? rd.pal.accent : rd.ti("#1446c2")) : (rd.night ? rd.ti("#1b2e5a") : rd.ti("#c4dcf4")) }
                         }
                         Rectangle {
                             x: parent.width * 0.16
@@ -267,7 +270,7 @@ Scope {
                             text: slot.modelData.glyph
                             font.family: "JetBrainsMono Nerd Font"
                             font.pixelSize: 24
-                            color: slot.lit ? "#ffffff" : (rd.night ? "#6fd3ff" : "#1446c2")
+                            color: slot.lit ? "#ffffff" : (rd.night ? rd.ti("#6fd3ff") : rd.ti("#1446c2"))
                             style: Text.Raised
                             styleColor: Qt.rgba(0, 0, 0, slot.lit ? 0.25 : 0.08)
                         }
@@ -280,7 +283,7 @@ Scope {
                         text: String(slot.index + 1)
                         font.family: "Michroma"
                         font.pixelSize: 8
-                        color: rd.night ? "#cfeaff" : "#0b2f8a"
+                        color: rd.night ? rd.ti("#cfeaff") : rd.ti("#0b2f8a")
                     }
                 }
             }
@@ -291,11 +294,11 @@ Scope {
                 height: 84
                 radius: 42
                 border.width: 1
-                border.color: rd.night ? Qt.rgba(0.43, 0.83, 1, 0.55) : "#ffffff"
+                border.color: rd.night ? Qt.alpha(rd.ti("#6fd3ff"), 0.55) : "#ffffff"
                 gradient: Gradient {
-                    GradientStop { position: 0.0; color: rd.night ? "#2f6fb8" : "#7fbdf3" }
-                    GradientStop { position: 0.55; color: rd.night ? "#163f8a" : "#3d9be9" }
-                    GradientStop { position: 1.0; color: rd.night ? "#0a1f4e" : "#1446c2" }
+                    GradientStop { position: 0.0; color: rd.night ? rd.ti("#2f6fb8") : rd.ti("#7fbdf3") }
+                    GradientStop { position: 0.55; color: rd.night ? rd.ti("#163f8a") : rd.ti("#3d9be9") }
+                    GradientStop { position: 1.0; color: rd.night ? rd.ti("#0a1f4e") : rd.ti("#1446c2") }
                 }
                 Rectangle {
                     x: 12

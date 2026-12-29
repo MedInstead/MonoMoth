@@ -47,6 +47,7 @@ Card {
     }
 
     component Trace: Canvas {
+        id: trace
         property var past: []
         property real full: 100
         width: list.width
@@ -75,7 +76,7 @@ Card {
             c.lineWidth = 1.5
             c.stroke()
         }
-        Connections { target: w; function onPalChanged() { parent.requestPaint() } }
+        Connections { target: w; function onPalChanged() { trace.requestPaint() } }
     }
 
     Flickable {

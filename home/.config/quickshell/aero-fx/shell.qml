@@ -201,6 +201,7 @@ ShellRoot {
     Radial {
         id: radialWin
         pal: shell.pal
+        accent: shell.accent
         night: shell.night
         scripts: shell.scripts
         playing: shell.playing

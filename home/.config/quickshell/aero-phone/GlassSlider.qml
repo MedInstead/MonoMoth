@@ -33,6 +33,7 @@ Item {
     }
 
     Rectangle {
+        id: fill
         x: 3; y: 3
         height: parent.height - 6
         width: Math.max(height, (parent.width - 6) * slider.live)
@@ -103,7 +104,7 @@ Item {
         font.family: "Exo 2"
         font.weight: Font.Bold
         font.pixelSize: 12
-        color: slider.live > 0.32 ? "#ffffff" : slider.pal.text
+        color: slider.pal.text
     }
 
     Text {
@@ -118,7 +119,7 @@ Item {
         font.family: "Exo 2"
         font.weight: Font.DemiBold
         font.pixelSize: 10
-        color: slider.live > 0.45 ? Qt.rgba(1, 1, 1, 0.82) : slider.pal.muted
+        color: slider.pal.muted
     }
 
     Rectangle {
@@ -161,6 +162,27 @@ Item {
         font.family: "JetBrainsMono Nerd Font"
         font.weight: Font.Bold
         font.pixelSize: 12
-        color: slider.live > 0.78 ? "#ffffff" : slider.pal.muted
+        color: slider.pal.muted
+    }
+
+    // The same words in white, seen only where the coloured part lies under them
+    component Lit: Text {
+        property Text of
+        x: of.x - fill.x; y: of.y
+        width: of.width
+        visible: of.visible
+        elide: of.elide
+        text: of.text
+        font: of.font
+        color: "#ffffff"
+    }
+    Item {
+        x: fill.x
+        width: fill.width
+        height: parent.height
+        clip: true
+        Lit { of: labelText }
+        Lit { of: hintText; opacity: 0.85 }
+        Lit { of: pct }
     }
 }

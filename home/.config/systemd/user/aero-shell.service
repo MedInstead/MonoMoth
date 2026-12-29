@@ -5,6 +5,6 @@ PartOf=graphical-session.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-Environment=AERO_UNIT=1 LC_CTYPE=C.UTF-8
+Environment=AERO_UNIT=1 LC_CTYPE=C.UTF-8 LC_PAPER=C.UTF-8 LC_MEASUREMENT=C.UTF-8
 ExecStart=%h/.config/hyper-aero/scripts/aero-shell start
 ExecStop=%h/.config/hyper-aero/scripts/aero-shell stop

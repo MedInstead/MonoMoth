@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="0 0 50 50"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" baseProfile="tiny">
+<title>Qt SVG Document</title>
+<desc>Generated with Qt</desc>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="152" id="gradient1">
+    <stop offset="0" stop-color="#c3b6b7" stop-opacity="1" />
+    <stop offset="0.48" stop-color="#745558" stop-opacity="1" />
+    <stop offset="0.52" stop-color="#613e41" stop-opacity="1" />
+    <stop offset="1" stop-color="#90787a" stop-opacity="1" />
+</linearGradient>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-295.455)"
+font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+opacity="0" >
+<rect x="10" y="130" width="22" height="22"/>
+</g>
+
+<g fill="#3f282a" fill-opacity="1" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-295.455)"
+font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+opacity="0.8" >
+<circle cx="21" cy="141" r="10.4"/>
+</g>
+
+<g fill="url(#gradient1)" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-295.455)"
+font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+>
+<circle cx="21" cy="141" r="9.4"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-295.455)"
+font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+opacity="0.42" >
+<ellipse cx="21" cy="136.4" rx="6.4" ry="3.4"/>
+</g>
+
+<g fill="none" stroke="#f7eaec" stroke-opacity="1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="matrix(2.27273,0,0,2.27273,-8.88178e-16,-1.5099e-14)"
+font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+opacity="0.549" >
+<path vector-effect="none" fill-rule="nonzero" d="M7.5,13.6 L14.5,13.6 "/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+>
+</g>
+</g>
+</svg>

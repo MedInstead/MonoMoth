@@ -14,10 +14,10 @@ color) n=$(gdbus call --session --timeout 120 --dest org.kde.KWin --object-path 
   [ -n "$n" ] && { h=$(printf '#%06X' $((n & 0xFFFFFF))); qdbus6 $KL.setClipboardContents "$h"; notify-send -a NEXUS -i color-picker "Color copied" "$h"; } ;;
 night) if [ "$2" = get ]; then kreadconfig6 --file kwinrc --group NightColor --key Active --default false
   else [ "$("$0" night get)" = true ] && v=false || { v=true; kwriteconfig6 --notify --file kwinrc --group NightColor --key Mode Constant; }; kwriteconfig6 --notify --file kwinrc --group NightColor --key Active --type bool $v; fi ;;
-rings) # light rings on a click; the effect starts switched off, so it is toggled on after loading
+rings) # light rings on a click; the effect starts switched off, so it is toggled on after loading, and it only reads its settings when asked to
   E="qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects"; [ "$2" = off ] && v=false || v=true
   [ "$2" = start ] || kwriteconfig6 --file kwinrc --group Plugins --key mouseclickEnabled --type bool $v
-  $E.unloadEffect mouseclick >/dev/null; [ $v = true ] && [ "$(kreadconfig6 --file kwinrc --group Plugins --key mouseclickEnabled)" = true ] && { $E.loadEffect mouseclick >/dev/null; sleep .3; qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut ToggleMouseClick; } ;;
+  $E.unloadEffect mouseclick >/dev/null; [ $v = true ] && [ "$(kreadconfig6 --file kwinrc --group Plugins --key mouseclickEnabled)" = true ] && { $E.loadEffect mouseclick >/dev/null; sleep .3; qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut ToggleMouseClick; $E.reconfigureEffect mouseclick; } ;;
 lock) loginctl lock-session ;;
 power) qdbus6 org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt.promptAll ;;
 clip) case $2 in

@@ -282,6 +282,7 @@ def apply_frames(accent, mode):
     sh(*k, "library", "org.kde.kwin.aurorae"); sh(*k, "theme", "__aurorae__svg__" + build(accent, mode)); sh(*k, "ButtonsOnLeft", "MS"); sh(*k, "ButtonsOnRight", "IAX"); 
     p = palette(accent, mode); e = ("kwriteconfig6", "--file", "kwinrc", "--group", "Effect-mouseclick", "--key")
     for i, c in enumerate((p["sky"], p["accent"], p["ok"]), 1): sh(*e, f"Color{i}", csv(c))
+    sh(*e, "ShowText", "--type", "bool", "false")  # only the rings, without the word "Left" beside them
     sh("qdbus6", "org.kde.KWin", "/KWin", "reconfigure")
 def apply_icons(accent, mode): sh("/usr/lib/plasma-changeicons", "Papirus-Dark" if mode == "night" else "Papirus-Light")
 def orb_art(p):

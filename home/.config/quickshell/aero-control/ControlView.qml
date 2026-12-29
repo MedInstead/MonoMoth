@@ -242,8 +242,8 @@ Item {
             Section { pal: v.pal; text: L.t("MODO") }
             Row {
                 spacing: 8
-                Pill { pal: v.pal; glyph: "\u{F0599}"; text: L.t("Día"); on: v.st.manual && v.st.mode === "day"; onClicked: v.api.exec(["night-deck.py", "day"], true) }
-                Pill { pal: v.pal; glyph: "\u{F0594}"; text: L.t("Noche"); on: v.st.manual && v.st.mode === "night"; onClicked: v.api.exec(["night-deck.py", "night"], true) }
+                Pill { pal: v.pal; glyph: "\u{F0599}"; text: L.t("Día"); on: !!v.st.manual && v.st.mode === "day"; onClicked: v.api.exec(["night-deck.py", "day"], true) }
+                Pill { pal: v.pal; glyph: "\u{F0594}"; text: L.t("Noche"); on: !!v.st.manual && v.st.mode === "night"; onClicked: v.api.exec(["night-deck.py", "night"], true) }
                 Pill { pal: v.pal; glyph: "\u{F0D3E}"; text: L.t("Automático"); on: !v.st.manual; onClicked: v.api.exec(["night-deck.py", "auto"], true) }
             }
             Section { pal: v.pal; text: L.t("PIEL DEL TELÉFONO") }

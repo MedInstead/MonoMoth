@@ -4,7 +4,7 @@ Rectangle {
     color: "#0b3a7a"
     Look { id: look }
     property int stage: 0
-    readonly property var words: ["Starting up", "Starting up", "Blowing bubbles", "Polishing the glass", "Opening the windows", "Letting the light in", "Welcome"]
+    readonly property var words: ["Diving in", "Diving in", "Waking the fish", "Blowing bubbles", "Polishing the glass", "Letting the light in", "Welcome"]
     onStageChanged: scene.pulse()
     Image { anchors.fill: parent; source: look.still; fillMode: Image.PreserveAspectCrop }
     Scene {

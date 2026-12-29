@@ -136,7 +136,7 @@ Item {
         hoverEnabled: true
         cursorShape: uiVisible ? Qt.ArrowCursor : Qt.BlankCursor
         focus: true
-        onPressed: uiVisible = true
+        onPressed: mouse => { uiVisible = true; scene.feed(mouse.x, mouse.y) }
         onPositionChanged: { if (seenPositionChange) { uiVisible = true; if (!blockUI) fadeoutTimer.restart() } seenPositionChange = true }
         onUiVisibleChanged: {
             if (uiVisible) { Window.window.requestActivate(); if (!root.busy && !root.opening && !root.noPassword) secret.input.forceActiveFocus() }
@@ -183,18 +183,12 @@ Item {
             id: scene
             anchors.fill: parent
             awake: root.shown
+            rest: config.alwaysShowClock && !config.hideClockWhenIdle ? 1 : 0
             who: kscreenlocker_userName; face: kscreenlocker_userImage ? (String(kscreenlocker_userImage).startsWith("/") ? "file://" + kscreenlocker_userImage : kscreenlocker_userImage) : ""
             typed: secret.text.length
             pointer: area.containsMouse && area.seenPositionChange ? Qt.point(area.mouseX, area.mouseY) : Qt.point(cx, cy)
             onFinished: Qt.quit()
             Component.onCompleted: arrive(1100)
-        }
-
-        TimeBlock {
-            k: root.u; now: scene.now
-            anchors { left: parent.left; bottom: parent.bottom; leftMargin: 70 * root.u; bottomMargin: 52 * root.u }
-            opacity: root.opening ? 0 : root.shown ? 1 : config.alwaysShowClock && !config.hideClockWhenIdle ? 0.85 : 0
-            Behavior on opacity { NumberAnimation { duration: 400 } }
         }
 
         Item { // everything that appears when someone is here

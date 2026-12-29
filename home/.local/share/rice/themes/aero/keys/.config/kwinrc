@@ -6,6 +6,12 @@ ForceContrastParams=false
 Saturation=150
 WindowClasses=class1\nclass2\nclass3\nzen\nkonsole\nmothtune\ncode
 
+[Effect-mouseclick]
+Color1=111,211,255
+Color2=111,211,255
+Color3=61,220,151
+ShowText=false
+
 [Effect-vibrance]
 Saturation=1.3000
 
@@ -19,17 +25,11 @@ vibranceEnabled=true
 [Script-hud-desktop-drop]
 zones=top;55,40;98,26
 
-[Effect-mouseclick]
-Color1=111,211,255
-Color2=111,211,255
-Color3=61,220,151
-ShowText=false
-
 [TabBox]
 LayoutName=flipswitch
 
 [org.kde.kdecoration2]
 ButtonsOnLeft=MS
 ButtonsOnRight=IAX
-library=org.kde.kwin.aurorae.v2
+library=org.kde.kwin.aurorae
 theme=__aurorae__svg__Aero-blue-night

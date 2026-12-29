@@ -50,12 +50,13 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         onPositionChanged: root.wake()
-        onPressed: root.wake()
+        onPressed: mouse => { root.wake(); scene.feed(mouse.x, mouse.y) }
         Item { id: rest }
         Scene {
             id: scene
             anchors.fill: parent
             typed: secret.text.length
+            flood: true
             readonly property string icon: root.who && !root.other ? root.who.icon : ""
             who: root.other ? "Other user" : root.who ? (root.who.realName || root.who.name) : ""; face: icon === "" || icon.includes("/faces/.face.icon") ? "" : icon.startsWith("/") ? "file://" + icon : icon
             pointer: area.containsMouse ? Qt.point(area.mouseX, area.mouseY) : Qt.point(cx, cy)
@@ -68,7 +69,6 @@ Rectangle {
             transform: Translate { y: -keys.lift }
             Component.onCompleted: opacity = Qt.binding(() => root.leaving ? 0 : 1)
             Behavior on opacity { NumberAnimation { duration: 600; easing.type: Easing.InOutSine } }
-            TimeBlock { k: root.u; now: scene.now; anchors { left: parent.left; bottom: parent.bottom; leftMargin: 70 * root.u; bottomMargin: 52 * root.u } }
             Secret {
                 id: secret
                 k: root.u

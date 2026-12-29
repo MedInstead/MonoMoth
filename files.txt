@@ -46,7 +46,6 @@
 !.local/share/plasma/desktoptheme/Aero-*
 !.local/share/aurorae/themes/Aero-*
 !.local/share/konsole/FrutigerAero.colorscheme
-!.config/fastfetch/art/aero-orb.txt
 !.config/Kvantum/AeroClear
 # --- GTK apps
 .config/gtk-3.0

@@ -64,6 +64,7 @@ build() {
         else tail -5 "$t/b.log"; bad "The blur of $f did not build; the saved copy is used."; fi
     done
     (cd "$HOME/.config/fastfetch/art/anim" && gcc -O2 gaze.c -o gaze.new $(pkg-config --cflags --libs libsystemd) 2>"$t/g.log" && mv gaze.new gaze) && echo "  terminal art: built" || { rm -f "$HOME/.config/fastfetch/art/anim/gaze.new"; bad "The terminal art helper did not build; the saved copy is used."; }
+    (cd "$HOME/.config/fastfetch/art/aquarium" && gcc -O2 aquarium.c -o aquarium.new $(pkg-config --cflags --libs libsystemd) -lm 2>"$t/a.log" && mv aquarium.new aquarium) && echo "  terminal aquarium: built" || { rm -f "$HOME/.config/fastfetch/art/aquarium/aquarium.new"; bad "The terminal aquarium did not build; the saved copy is used."; }
     rm -rf "$t"
 }
 

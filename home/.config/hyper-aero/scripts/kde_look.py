@@ -285,27 +285,8 @@ def apply_frames(accent, mode):
     sh(*e, "ShowText", "--type", "bool", "false")  # only the rings, without the word "Left" beside them
     sh("qdbus6", "org.kde.KWin", "/KWin", "reconfigure")
 def apply_icons(accent, mode): sh("/usr/lib/plasma-changeicons", "Papirus-Dark" if mode == "night" else "Papirus-Light")
-def orb_art(p):
-    """a gel orb in colored half blocks for the terminal's welcome screen"""
-    N, out = 28, []
-    def at(x, y):  # x, y from -1 to 1
-        d = (x * x + y * y) ** .5
-        if d > 1: return None
-        if d > .90: return mix(p["fill0"], "#ffffff", .55)
-        c = mix(p["fill1"], p["fill2"], max(0, min(1, (y + .75) / .75))) if y < 0 else mix(p["fill2"], p["fill0"], (y / .9) ** 1.3)
-        if y < -.06: k = 1 - ((x / .66) ** 2 + ((y + .44) / .36) ** 2); c = mix(c, "#ffffff", max(0, min(.8, k * 1.5)) * (.35 + .65 * (-y)))
-        if -.36 < x < .36 and -.30 < y < .36 and x + .36 >= (.36 - y) * 1.09: c = "#ffffff"
-        return c
-    g = lambda c, back: "\x1b[%d;2;%d;%d;%dm" % (48 if back else 38, *rgb(c))
-    for r in range(N // 2):
-        l = ""
-        for i in range(N):
-            x = (i + .5) / N * 2 - 1; t, b = at(x, (2 * r + .5) / N * 2 - 1), at(x, (2 * r + 1.5) / N * 2 - 1)
-            l += " " if not t and not b else g(t, 0) + "▀\x1b[0m" if not b else g(b, 0) + "▄\x1b[0m" if not t else g(t, 0) + g(b, 1) + "▀\x1b[0m"
-        out.append(l)
-    return "\n".join(out) + "\n"
 def apply_terminal(accent, mode):
-    p = palette(accent, mode); write(f"{DATA}/konsole/FrutigerAero.colorscheme", konsole(accent, mode)); write(f"{HOME}/.config/fastfetch/art/aero-orb.txt", orb_art(p))
+    p = palette(accent, mode); write(f"{DATA}/konsole/FrutigerAero.colorscheme", konsole(accent, mode))
     write(f"{HOME}/.config/cava/config", f"[general]\nbar_width = 2\nbar_spacing = 1\n\n[color]\ngradient = 1\ngradient_color_1 = '{p['fill2'][-7:]}'\ngradient_color_2 = '{p['fill1'][-7:]}'\ngradient_color_3 = '{p['fill0'][-7:]}'\n")
 
 # ---- programs

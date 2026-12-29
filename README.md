@@ -68,6 +68,7 @@ This saves the theme that is on, and leaves the other one alone. `files.txt` lis
 | The theme switcher and each theme's own settings | `home/.local/share/rice` |
 | Frutiger Aero: phone, desktop widgets, effects, looks | `home/.config/quickshell`, `home/.config/hyper-aero` |
 | Frutiger Aero: island, tray, lyrics, desktops, screens, pointer | `plasma/plasmoids/local.aero.*`, `plasma/shells/local.aero`, `icons/Aero-Glass` |
+| Frutiger Aero: living aquarium in the terminal (type `aquarium` for a full one) | `.config/fish/aero.fish`, `.config/fastfetch/art/aquarium` |
 | Login screen helper: may only choose between the two listed login screens | `extras/login` |
 
 ## Not included

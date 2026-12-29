@@ -97,8 +97,26 @@ plugin=local.aero.orb1
 [Containments][302][Applets][304][Configuration][General]
 opens=control
 
+[Containments][302][Applets][329]
+immutability=1
+plugin=org.kde.plasma.digitalclock
+
+[Containments][302][Applets][329][Configuration]
+
+[Containments][302][Applets][329][Configuration][Appearance]
+autoFontAndSize=false
+customDateFormat=ddd d MMM
+dateDisplayFormat=BesideTime
+dateFormat=custom
+fontFamily=Michroma
+fontSize=10
+fontStyleName=Regular
+fontWeight=400
+showDate=true
+use24hFormat=2
+
 [Containments][302][General]
-AppletOrder=303;304
+AppletOrder=303;329;304
 
 [Containments][305]
 activityId=
@@ -223,7 +241,11 @@ extraItems=local.hotspot,org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.pla
 knownItems=local.hotspot,org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.notifications,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.networkmanagement,org.kde.plasma.volume
 showAllItems=true
 
+[Containments][305][Applets][328]
+immutability=1
+plugin=org.kde.plasma.panelspacer
+
 [Containments][305][General]
-AppletOrder=306;307;308;309
+AppletOrder=306;307;328;308;309
 
 [ScreenMapping]

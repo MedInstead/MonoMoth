@@ -1,12 +1,12 @@
 import QtQuick
-// Closed island: the song, the timer, or the clock.
+// Closed island: a small aquarium, with the song or the timer beside it. The time is in the pill on the right.
 Item {
     id: pill
     required property var hud
     property int unread: 0
+    property bool still: false // hidden behind the opened island
     readonly property bool media: hud.playing && hud.track !== ""
-    property date now: new Date()
-    Timer { interval: 1000; repeat: true; running: pill.visible; triggeredOnStart: true; onTriggered: pill.now = new Date() }
+    property real lure: -1 // the pointer, in this item's coordinates
     implicitWidth: r.implicitWidth
     implicitHeight: 28
     Row {
@@ -14,8 +14,13 @@ Item {
         anchors.centerIn: parent
         spacing: 9
         T { visible: pill.hud.timerLeft > 0; text: pill.hud.clock(pill.hud.timerLeft); px: 13; font.family: A.title; color: A.accent; anchors.verticalCenter: parent.verticalCenter }
-        T { text: Qt.formatTime(pill.now, "hh:mm"); px: pill.media ? 12 : 15; font { family: A.title; weight: Font.Normal } anchors.verticalCenter: parent.verticalCenter }
-        T { visible: !pill.media; text: Qt.formatDate(pill.now, "ddd d MMM"); px: 11; strong: true; dim: 0.65; font.letterSpacing: 1.2; anchors.verticalCenter: parent.verticalCenter }
+        Tank {
+            id: tank
+            anchors.verticalCenter: parent.verticalCenter
+            width: pill.media || pill.hud.timerLeft > 0 ? 84 : 212; height: 26
+            level: pill.hud.volume / 100; lively: pill.media; still: pill.still
+            lure: pill.lure < 0 ? -1 : Math.max(0, Math.min(width, pill.lure - r.x - x))
+        }
         Row {
             visible: pill.media
             anchors.verticalCenter: parent.verticalCenter

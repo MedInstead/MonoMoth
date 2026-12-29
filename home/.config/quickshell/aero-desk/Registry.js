@@ -28,11 +28,12 @@ function find(id) {
 function defaults(cols, rows) {
     var r = Math.max(rows, 12)
     var c = Math.max(cols, 24)
+    // icons keep the upper left corner; a sidebar on the right, the big clock at the lower left
     return [
-        { id: "chrono", c: 0, r: 0, w: 8, h: 4 },
-        { id: "pulsex", c: 0, r: 4, w: 10, h: 4 },
-        { id: "sky", c: 0, r: r - 5, w: 8, h: 5 },
-        { id: "telemetry", c: c - 6, r: 0, w: 6, h: 10 }
+        { id: "chrono", c: 0, r: r - 4, w: 8, h: 4 },
+        { id: "sky", c: c - 8, r: 0, w: 8, h: 6 },
+        { id: "telemetry", c: c - 8, r: 6, w: 8, h: 10 },
+        { id: "pulsex", c: c - 8, r: r - 4, w: 8, h: 4 }
     ]
 }
 

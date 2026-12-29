@@ -9,11 +9,11 @@ Item {
     property bool covered: false
     readonly property bool hovered: m.containsMouse
     signal pressed()
-    implicitWidth: c.implicitWidth + 26
+    implicitWidth: c.implicitWidth + 12
     implicitHeight: 28
     function sceneRect() { const w = pill.Window.window ? Math.max(pill.width + 18, 60) : 150; return Qt.rect((Screen.width - w) / 2, 8, w, 36) }
     Rectangle { anchors { fill: parent; topMargin: 3; bottomMargin: 3 } radius: height / 2; color: A.sky; opacity: m.containsMouse && !pill.covered ? 0.22 : 0; Behavior on opacity { NumberAnimation { duration: 140 } } }
-    PillContent { id: c; anchors.centerIn: parent; hud: pill.hud; unread: pill.unread; opacity: pill.covered ? 0 : 1 }
+    PillContent { id: c; anchors.centerIn: parent; hud: pill.hud; unread: pill.unread; lure: m.containsMouse ? m.mouseX - x : -1; opacity: pill.covered ? 0 : 1; still: pill.covered }
     MouseArea {
         id: m
         anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.LeftButton | Qt.MiddleButton

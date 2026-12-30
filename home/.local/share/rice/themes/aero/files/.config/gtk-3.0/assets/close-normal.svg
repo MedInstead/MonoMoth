@@ -5,10 +5,10 @@
 <desc>Generated with Qt</desc>
 <defs>
 <linearGradient gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="32" id="gradient1">
-    <stop offset="0" stop-color="#e9adb5" stop-opacity="1" />
-    <stop offset="0.48" stop-color="#cb4253" stop-opacity="1" />
-    <stop offset="0.52" stop-color="#c4283b" stop-opacity="1" />
-    <stop offset="1" stop-color="#d66876" stop-opacity="1" />
+    <stop offset="0" stop-color="#ffc1c7" stop-opacity="1" />
+    <stop offset="0.48" stop-color="#ff707e" stop-opacity="1" />
+    <stop offset="0.52" stop-color="#ff5d6c" stop-opacity="1" />
+    <stop offset="1" stop-color="#ff8e98" stop-opacity="1" />
 </linearGradient>
 </defs>
 <g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
@@ -24,7 +24,7 @@ opacity="0" >
 <rect x="10" y="10" width="22" height="22"/>
 </g>
 
-<g fill="#7f1a26" fill-opacity="1" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-22.7273)"
+<g fill="#a63c46" fill-opacity="1" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-22.7273)"
 font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
 opacity="0.8" >
 <circle cx="21" cy="21" r="10.4"/>

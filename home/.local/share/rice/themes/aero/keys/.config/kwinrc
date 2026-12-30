@@ -7,9 +7,9 @@ Saturation=150
 WindowClasses=class1\nclass2\nclass3\nzen\nkonsole\nmothtune\ncode
 
 [Effect-mouseclick]
-Color1=111,211,255
-Color2=111,211,255
-Color3=61,220,151
+Color1=61,155,233
+Color2=20,70,194
+Color3=15,123,90
 ShowText=false
 
 [Effect-vibrance]
@@ -32,4 +32,4 @@ LayoutName=flipswitch
 ButtonsOnLeft=MS
 ButtonsOnRight=IAX
 library=org.kde.kwin.aurorae
-theme=__aurorae__svg__Aero-blue-night
+theme=__aurorae__svg__Aero-blue-day

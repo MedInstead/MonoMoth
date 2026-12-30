@@ -4,6 +4,6 @@ bar_spacing = 1
 
 [color]
 gradient = 1
-gradient_color_1 = '#1e6fd9'
+gradient_color_1 = '#1446c2'
 gradient_color_2 = '#3d9be9'
-gradient_color_3 = '#6fd3ff'
+gradient_color_3 = '#8cc6f5'

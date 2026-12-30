@@ -1,7 +1,7 @@
 """Looks of apps that keep them among private files. apps.py save|install <extras folder>. Only the look is ever read."""
 import configparser, json, os, re, shutil, sys
 mode, extras = sys.argv[1:3]; conf = os.path.expanduser("~/.config")
-LOOK = re.compile(r'user_pref\("(browser\.tabs\.allow_transparent_browser|mod\.sameerasw[\w.]*|zen\.view\.[\w.-]+|zen\.widget\.linux\.transparency|toolkit\.legacyUserProfileCustomizations\.stylesheets)", (true|false|\d+|"[^"\\]*")\);')
+LOOK = re.compile(r'user_pref\("(zen\.view\.[\w.-]+|toolkit\.legacyUserProfileCustomizations\.stylesheets)", (true|false|\d+|"[^"\\]*")\);')
 def zen():
     c = configparser.ConfigParser(); c.read(conf + "/zen/profiles.ini")
     for s in c.sections():

@@ -82,7 +82,7 @@ Other people's work, each under its own license: Monochrome (pwyde), a2n.kuro (b
 Icon Set, [Gothic Sigil Cursor](https://github.com/CYoJkoY/GothicSigilCursor) (CYoJkoY, CC BY 4.0, converted to Linux with small
 changes), [Bone-cursor](https://store.kde.org/p/2136527) (darkeye90, CC BY-SA, made white), Bibata cursors, Panel Colorizer / Audio Visualizer / Smart Video Wallpaper (luisbocanegra), KDE Control Station
 (EliverLara), YoRHa HUD (AxZoRos), Now Playing (ruinivist), Chorus (Netherizzium), Media Player Improved (Qehbr), Thermal
-Monitor (olib), CatWalk R, OnlyLyrics, Vibrance (ABu33), Transparent Zen (sameerasw) and the cava shader authors.
+Monitor (olib), CatWalk R, OnlyLyrics, Vibrance (ABu33) and the cava shader authors.
 
 **Frutiger Aero** is built on [HYPER·AERO](https://github.com/jotaperom/hyper-aero) by jotaperom, a Hyprland desktop under the
 GPL-3.0: the phone, desktop widgets, music glow, radial menu, studio, looks, sounds and all its wallpapers come from there. In December

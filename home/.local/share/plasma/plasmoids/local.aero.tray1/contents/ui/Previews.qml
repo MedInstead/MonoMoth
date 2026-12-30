@@ -25,6 +25,7 @@ Item {
         }
     }
     readonly property Component small: Qt.createComponent("Preview.qml")
+    Component.onCompleted: if (small.status === Component.Error) console.warn("Window previews: KDE's own are used.", small.errorString())
     Timer { interval: hook.tries < 20 ? 1000 : 15000; repeat: true; running: true; onTriggered: { hook.tries++; hook.done = hook.done.filter(x => x.item); if (hook.done.length < 2) hook.take() } }
     Component.onDestruction: { for (const x of done) if (x.item) x.item.sourceComponent = x.own }
 }

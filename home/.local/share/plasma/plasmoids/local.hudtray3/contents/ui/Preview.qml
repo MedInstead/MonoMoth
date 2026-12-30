@@ -45,6 +45,7 @@ Item {
         }
     }
     component Tool: PC.ToolButton { implicitWidth: 24; implicitHeight: 24; icon.width: 16; icon.height: 16; display: PC.AbstractButton.IconOnly }
+    component Line: PC.Label { width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; textFormat: Text.PlainText; maximumLineCount: 1 }
     component Card: Item {
         id: card
         property var at
@@ -65,9 +66,14 @@ Item {
         readonly property size shape: shot.item && shot.item.ready && shot.item.streamSize.width > 0 ? shot.item.streamSize : geo && geo.width > 0 ? Qt.size(geo.width, geo.height) : Qt.size(16, 9)
         readonly property real fit: Math.min(200 / shape.width, 124 / shape.height)
         readonly property bool pictured: !small && mapped
-        readonly property int picW: pictured ? Math.round(shape.width * fit) : 132
-        readonly property int picH: pictured ? Math.round(shape.height * fit) : 56
-        implicitWidth: Math.max(132, picW) + 8; implicitHeight: 32 + picH + (plays || hears ? 28 : 0)
+        // a player without a picture of its window shows its cover, large and in the cover's own shape
+        readonly property url cover: plays && !pictured && all.player.artUrl ? all.player.artUrl : ""
+        readonly property bool covered: String(cover) !== "" && art.status !== Image.Error
+        readonly property real artFit: art.implicitWidth > 0 && art.implicitHeight > 0 ? Math.min(200 / art.implicitWidth, 152 / art.implicitHeight) : 0
+        readonly property int picW: pictured ? Math.round(shape.width * fit) : !covered ? 132 : artFit ? Math.round(art.implicitWidth * artFit) : 152
+        readonly property int picH: pictured ? Math.round(shape.height * fit) : !covered ? 56 : artFit ? Math.round(art.implicitHeight * artFit) : 152
+        readonly property string track: plays && all.player.track && !title.includes(all.player.track) ? all.player.track : ""
+        implicitWidth: Math.max(132, picW) + 8; implicitHeight: 32 + picH + (track ? 4 + names.height : 0) + (plays ? 32 : 0) + (hears ? 26 : 0)
         Layout.fillHeight: true // all as tall as the tallest, so there is no dead corner
         Rectangle { anchors.fill: parent; radius: 6; color: Kirigami.Theme.textColor; opacity: mouse.containsPress ? 0.2 : mouse.containsMouse || close.hovered ? 0.12 : card.now ? 0.07 : 0; Behavior on opacity { NumberAnimation { duration: 120 } } }
         MouseArea {
@@ -92,13 +98,13 @@ Item {
             Item {
                 width: card.picW; height: card.pictured ? card.picH : Math.max(card.picH, card.height - card.implicitHeight + card.picH); anchors.horizontalCenter: parent.horizontalCenter
                 Kirigami.Icon { visible: !(shot.item && shot.item.ready) && art.status !== Image.Ready; anchors.centerIn: parent; width: 40; height: 40; source: all.tip ? all.tip.icon : ""; opacity: card.small ? 0.55 : 0.9 }
-                Image { id: art; anchors.fill: parent; visible: !card.pictured && status === Image.Ready; source: card.plays && !card.pictured && all.player.artUrl ? all.player.artUrl : ""; fillMode: Image.PreserveAspectFit; asynchronous: true; sourceSize: Qt.size(264, 112) }
+                Image { id: art; anchors.fill: parent; visible: card.covered && status === Image.Ready; source: card.cover; fillMode: Image.PreserveAspectFit; asynchronous: true; retainWhileLoading: true; sourceSize: Qt.size(400, 400) }
                 Loader {
                     id: shot
                     anchors.fill: parent; asynchronous: true; active: card.pictured && card.win !== undefined
                     sourceComponent: PipeWire.PipeWireSourceItem { nodeId: cast.nodeId; TaskManager.ScreencastingRequest { id: cast; uuid: card.win } }
                 }
-                Rectangle { anchors.fill: parent; visible: card.pictured; color: "transparent"; radius: 2; border { width: 1; color: Qt.alpha(Kirigami.Theme.textColor, 0.18) } }
+                Rectangle { anchors.fill: parent; visible: card.pictured || art.visible; color: "transparent"; radius: 2; border { width: 1; color: Qt.alpha(Kirigami.Theme.textColor, 0.18) } }
                 Rectangle { // on another desktop: its number
                     readonly property var d: card.places && card.places.length ? card.places[0] : null
                     visible: !card.everywhere && d !== null && desks.numberOfDesktops > 1 && !Array.from(card.places).includes(desks.currentDesktop)
@@ -106,14 +112,23 @@ Item {
                     PC.Label { anchors.centerIn: parent; font.pixelSize: 11; text: desks.desktopIds.indexOf(parent.d) + 1 }
                 }
             }
+            Column {
+                id: names
+                visible: card.track !== ""; width: parent.width
+                Line { text: card.track; font { pixelSize: 12; bold: true } }
+                Line { visible: text !== ""; text: card.plays ? all.player.artist || "" : ""; font.pixelSize: 11; opacity: 0.7 }
+            }
             Row {
-                visible: card.plays || card.hears; width: parent.width; height: 24
-                Tool { visible: card.plays; enabled: card.plays && all.player.canGoPrevious; icon.name: "media-skip-backward"; onClicked: all.player.Previous() }
-                Tool { readonly property bool on: card.plays && all.player.playbackStatus === Mpris.PlaybackStatus.Playing; visible: card.plays; enabled: card.plays && (on ? all.player.canPause : all.player.canPlay); icon.name: on ? "media-playback-pause" : "media-playback-start"; onClicked: on ? all.player.Pause() : all.player.Play() }
-                Tool { visible: card.plays; enabled: card.plays && all.player.canGoNext; icon.name: "media-skip-forward"; onClicked: all.player.Next() }
-                Tool { id: mute; visible: card.hears; icon.name: card.hears && all.task.muted ? "audio-volume-muted" : "audio-volume-high"; onClicked: all.task.toggleMuted() }
+                visible: card.plays; height: 28; spacing: 6; anchors.horizontalCenter: parent.horizontalCenter
+                Tool { anchors.verticalCenter: parent.verticalCenter; enabled: card.plays && all.player.canGoPrevious; icon.name: "media-skip-backward"; onClicked: all.player.Previous() }
+                Tool { readonly property bool on: card.plays && all.player.playbackStatus === Mpris.PlaybackStatus.Playing; implicitWidth: 28; implicitHeight: 28; icon { width: 22; height: 22 } enabled: card.plays && (on ? all.player.canPause : all.player.canPlay); icon.name: on ? "media-playback-pause" : "media-playback-start"; onClicked: on ? all.player.Pause() : all.player.Play() }
+                Tool { anchors.verticalCenter: parent.verticalCenter; enabled: card.plays && all.player.canGoNext; icon.name: "media-skip-forward"; onClicked: all.player.Next() }
+            }
+            Row {
+                visible: card.hears; width: parent.width; height: 22
+                Tool { id: mute; implicitHeight: 22; icon.name: card.hears && all.task.muted ? "audio-volume-muted" : "audio-volume-high"; onClicked: all.task.toggleMuted() }
                 PC.Slider {
-                    visible: card.hears; width: parent.width - mute.width - (card.plays ? 72 : 0); height: 24
+                    visible: card.hears; width: parent.width - mute.width; height: 22
                     readonly property var streams: card.hears ? all.task.audioStreams : []
                     readonly property real loudest: streams.reduce((m, s) => Math.max(m, s.volume), 0)
                     from: 0; to: 65536; stepSize: 655; value: loudest; opacity: card.hears && all.task.muted ? 0.5 : 1; Accessible.name: "Volume"

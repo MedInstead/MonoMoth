@@ -61,7 +61,7 @@ This saves the theme that is on, and leaves the other one alone. `files.txt` lis
 | HUD Island, HUD Lyrics, Moth Tray, desktop switcher, hotspot button | `home/.local/share/plasma/plasmoids/local.*` |
 | Lock, loading and login screens (Halo) | `plasma/shells/local.halo`, `plasma/look-and-feel/local.halo.splash`, `system/usr/share/sddm/themes/halo` |
 | Volume and brightness popup, sounds | `home/.local/share/hud-osd`, `sounds/hud-soft` |
-| Mouse pointers Gothic Sigil and Bone White (switch in the HUD Island, under POINTER) | `home/.local/share/icons` |
+| Mouse pointers Gothic Sigil and Bone White (the button under POINTER in the HUD Island goes through every pointer in your icon folder, also ones you add) | `home/.local/share/icons` |
 | Konsole colors, prompt, animated greeting | `konsole`, `.config/fish/ash-bone.fish`, `.config/fastfetch` |
 | See-through Dolphin and VS Code | `.config/Kvantum`, `vscode-glass` |
 | Shortcuts, window effects and everything both themes share | `home/.config` |

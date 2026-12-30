@@ -58,19 +58,13 @@ RowLayout {
             T { Layout.preferredWidth: 38; horizontalAlignment: Text.AlignRight; text: Math.round(br.shown / br.max * 100) + "%"; px: 12 }
         }
         Head { Layout.fillWidth: true; text: "POINTER" }
-        RowLayout {
-            Layout.fillHeight: false
-            spacing: 6; uniformCellSizes: true
-            Repeater {
-                model: [{ id: "Gothic-Sigil", name: "Sigil", pic: "img/sigil.png" }, { id: "Bone-White", name: "Bone", pic: "img/bone.png" }]
-                PointerCard {
-                    required property var modelData
-                    Layout.fillWidth: true
-                    pic: Qt.resolvedUrl(modelData.pic); name: modelData.name
-                    on: page.st.cursor === modelData.id
-                    onClicked: if (!on) page.hud.setCursor(modelData.id)
-                }
-            }
+        PointerCard {
+            Layout.fillWidth: true
+            readonly property var now: page.hud.pointers[at]
+            count: page.hud.pointers.length; at: Math.max(0, page.hud.pointers.findIndex(p => p.id === page.st.cursor))
+            known: !!now && now.id === page.st.cursor
+            pic: known ? now.pic : ""; name: known ? now.name : page.st.cursor || ""
+            onStep: by => page.hud.nextCursor(by)
         }
         Item { Layout.fillHeight: true }
     }

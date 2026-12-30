@@ -68,13 +68,17 @@ Item {
     function setCursor(id) {
         hud.st = Object.assign({}, hud.st, { cursor: id });
         cursorSetAt = Infinity;
-        run(["cursor", id], () => { hud.cursorSetAt = Date.now(); settle.restart() });
+        applyCursor.restart();
     }
+    Timer { id: applyCursor; interval: 250; onTriggered: { const id = hud.st.cursor; hud.run(["cursor", id], () => { if (!applyCursor.running) { hud.cursorSetAt = Date.now(); settle.restart() } }) } } // clicking on quickly only sets the last one
+    property var pointers: [] // every pointer theme in the user's icon folders: { id, name, pic }
+    function loadPointers() { run(["pointers"], out => { const l = out.split("\n").filter(l => l).map(l => { const p = l.split("|"); return { id: p[0], name: p[1], pic: "file://" + p[2] } }); if (JSON.stringify(l) !== JSON.stringify(hud.pointers)) hud.pointers = l }) }
+    function nextCursor(by) { const n = pointers.length; if (!n) return; const i = pointers.findIndex(p => p.id === st.cursor); setCursor(pointers[i < 0 ? 0 : (i + by + n) % n].id) }
     function act(what, arg) { closeRequested(); later.args = arg === undefined ? [what] : [what, arg]; later.restart() }
     Timer { id: later; property var args: []; interval: 300; onTriggered: hud.run(args) }
     Timer { id: settle; interval: 1500; onTriggered: hud.refresh() }
     Timer { interval: 4000; repeat: true; running: hud.open; onTriggered: hud.refresh() }
-    onOpenChanged: if (open) { refresh(); now = new Date() }
+    onOpenChanged: if (open) { refresh(); loadPointers(); now = new Date() }
     onAppListChanged: loadApps()
     function loadApps() {
         if (appList) run(["apps"].concat(appList.split(",")), out => { hud.apps = out.split("\n").filter(l => l).map(l => { const p = l.split("|"); return { id: p[0], name: p[1], icon: p[2] } }) });

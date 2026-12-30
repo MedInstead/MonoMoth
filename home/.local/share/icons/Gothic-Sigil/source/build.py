@@ -5,7 +5,7 @@ import os, struct, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(sys.argv[1], "cursors"); os.makedirs(out, exist_ok=True)
-SIZES = (24, 32, 40, 48, 64, 72, 96)
+SIZES = (24, 28, 32, 40, 48, 64, 72, 96)
 K = 1.12 / 122                      # the arrow is 122 pixels tall in the pictures: a bit taller than the nominal size
 def pic(n): return Image.open(f"{here}/{n}.png").convert("RGBA")
 def mask_white(im, box=None):

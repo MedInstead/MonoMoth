@@ -35,7 +35,8 @@ night) if [ "$(night)" = on ]; then v=false; else v=true; kwriteconfig6 --notify
   kwriteconfig6 --notify --file kwinrc --group NightColor --key Active --type bool $v ;;
 awake) if [ "$(awake)" = on ]; then systemctl --user stop hud-awake; else systemd-run --user -q --collect --unit=hud-awake kde-inhibit --power --screenSaver sleep infinity; fi ;;
 profile) case $(powerprofilesctl get) in power-saver) n=balanced;; balanced) n=performance;; *) n=power-saver;; esac; powerprofilesctl set $n ;;
-cursor) case $2 in Aero-Glass) n=32;; Bibata-Modern-Ice) n=24;; *) exit 2;; esac
+pointers) python3 "${0%/*}/pointers.py" list ;;
+cursor) n=$(python3 "${0%/*}/pointers.py" size "$2") || exit 2
   kwriteconfig6 --notify --file kcminputrc --group Mouse --key cursorSize $n # first: --size would be forgotten at logout
   plasma-apply-cursortheme "$2" 2>/dev/null ;;
 bright) qdbus6 $BC.setBrightnessSilent "$2" ;;

@@ -130,15 +130,16 @@ def plasma(accent, mode):
     if night: g = [alpha(g[0], .80), alpha(g[1], .72), alpha(g[2], .68), alpha(g[3], .74)]
     else: g = [alpha("#ffffff", .92), alpha("#ffffff", .72), alpha(p["win"], .58), alpha(p["view"], .66)]
     popup = [alpha(c, min(1, int(c[1:3], 16) / 255 + (.10 if night else .06))) for c in g]
+    tip = [alpha(c, int(c[1:3], 16) / 255 * .72) for c in g] # tooltips and window previews: clearer than the popups
     solid = [alpha(c, .985) for c in (g if not night else [mix(p["card0"], p["win"], .3), p["win"], mix(p["card2"], p["win"], .4), p["win"]])]
     edge = p["cardBorder"]
     def back(stops, r, margin):
         def f(s): s.frame("", r, stops, edge, shadow=p["shadow"], margin=margin, mask=True)
         return one(f)
-    out["widgets/panel-background"] = back(g, 18, (3, 9)); out["dialogs/background"] = back(popup, 14, 8); out["widgets/tooltip"] = back(popup, 10, 7); out["widgets/background"] = back(g, 14, 9); out["widgets/translucentbackground"] = back(g, 14, 9)
+    out["widgets/panel-background"] = back(g, 18, (3, 9)); out["dialogs/background"] = back(popup, 14, 8); out["widgets/tooltip"] = back(tip, 10, 7); out["widgets/background"] = back(g, 14, 9); out["widgets/translucentbackground"] = back(g, 14, 9)
     for v in ("translucent", "solid", "opaque"):
         st = {"translucent": (g, popup)}.get(v, (solid, solid))
-        out[v + "/widgets/panel-background"] = back(st[0], 18, (3, 9)); out[v + "/dialogs/background"] = back(st[1], 14, 8); out[v + "/widgets/tooltip"] = back(st[1], 10, 7); out[v + "/widgets/background"] = back(st[0], 14, 9)
+        out[v + "/widgets/panel-background"] = back(st[0], 18, (3, 9)); out[v + "/dialogs/background"] = back(st[1], 14, 8); out[v + "/widgets/tooltip"] = back(tip if v == "translucent" else st[1], 10, 7); out[v + "/widgets/background"] = back(st[0], 14, 9)
     btn = [p["btn0"], p["btn1"], p["btn2"], p["btn3"]]; none = [alpha("#ffffff", 0)] * 4; soft = [alpha(p["sky"], a) for a in (.34, .22, .14, .22)]; on = [alpha(c, .92) for c in gel(p)]
     def button(s):
         s.frame("normal", 11, btn, p["btnBorder"], margin=6); s.frame("pressed", 11, on, p["btnBorder"], margin=6); s.frame("hover", 11, soft, p["sky"], margin=6); s.frame("focus", 11, none, p["sky"], bw=1.6, margin=6)

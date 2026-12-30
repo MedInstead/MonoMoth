@@ -158,11 +158,21 @@ def shell_ok(panels):
         time.sleep(.4)
     return False
 def signal(path, member, *args): sh("gdbus", "emit", "--session", "--object-path", path, "--signal", member, *args)
+def tell_colors(where):
+    """KWin keeps the window frames' colors in memory until it is told that kdeglobals changed"""
+    groups = {}
+    for d in (where, *([f"{THEMES}/{current()}"] if current() else [])):
+        for g, ls in split(read(d + "/keys/.config/kdeglobals", "")):
+            if g == "WM" or g == "General" or g.startswith("Color"): groups.setdefault(g.replace("][", "\x1d"), set()).update(keyof(l) for l in ls if keyof(l))
+    b = lambda s: "[" + ", ".join("byte 0x%02x" % c for c in s.encode()) + "]"
+    text = "@a{saay} {" + ", ".join(f"{json.dumps(g)}: [{', '.join(b(k) for k in sorted(ks))}]" for g, ks in groups.items() if ks) + "}"
+    signal("/kdeglobals", "org.kde.kconfig.notify.ConfigChanged", text)
 def refresh(where):
     cur = dict(l.split("=", 1) for _, ls in split(read(where + "/keys/.config/kcminputrc", "")) for l in ls if "=" in l)
     if cur.get("cursorTheme"):
         k = ["kwriteconfig6", "--notify", "--file", "kcminputrc", "--group", "Mouse", "--key", "cursorSize"]
         sh(*k, *([cur["cursorSize"]] if cur.get("cursorSize") else ["--delete"])); sh("plasma-apply-cursortheme", cur["cursorTheme"])
+    tell_colors(where)
     for kind in (0, 1, 2, 3): signal("/KGlobalSettings", "org.kde.KGlobalSettings.notifyChange", str(kind), "0")  # colors, fonts, style, settings
     for group in range(6): signal("/KIconLoader", "org.kde.KIconLoader.iconChanged", str(group))
     look = {g + "/" + (keyof(l) or ""): l.split("=", 1)[-1] for g, ls in split(read(where + "/keys/.config/kdeglobals", "")) for l in ls}

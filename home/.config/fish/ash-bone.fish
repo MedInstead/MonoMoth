@@ -12,16 +12,27 @@ function fish_greeting
     set -l logo none
     set -l need 0
     test $cols -ge 68; and set logo ~/.config/fastfetch/art/skull.txt; and set need 68
-    if test $cols -ge 107; and test -f ~/.config/fastfetch/art/anim/art.fish
-        set need 107
-        source ~/.config/fastfetch/art/anim/art.fish
+    set -l bars 18
+    if test $cols -ge 99; and test -f ~/.config/fastfetch/art/anim/art.fish
+        set need (math "min(107, $cols)")
+        test $cols -lt 107; and set bars 12
+        __ash_art $cols
         # make room first, then draw the moth and let the readout fill in beside it
         printf '\n%.0s' (seq 15)
         printf '\e[15A\e[1;37m%s\e[0m' $__ash_still
     end
-    fastfetch --config ~/.config/fastfetch/ash-bone.jsonc --logo $logo
+    fastfetch --config ~/.config/fastfetch/ash-bone.jsonc --logo $logo --bar-width $bars
     echo
     test $need -gt 0; and __ash_start $need $cols
+end
+
+# Loads the art. In a window narrower than 107 columns the moth moves closer, by up to 8, and the bars get shorter
+function __ash_art -a cols
+    source ~/.config/fastfetch/art/anim/art.fish
+    test $cols -ge 107; and return
+    set -l at (math "max(64, $cols - 35)")
+    set -g __ash_still (string replace -a '[72G' "[$at"G -- $__ash_still | string collect)
+    set -g __ash_moth (string replace -a ';72H' ";$at"H -- $__ash_moth)
 end
 
 # ---- moving art. Plays only while a new window waits at its first, empty prompt, then stops for good,
@@ -36,14 +47,14 @@ function __ash_start -a need cols
     set -gx ASH_GREETED $tty
     set -l parent (string match -rg '^PPid:\s+(\d+)' < /proc/$fish_pid/status)
     test "$(cat /proc/$parent/comm 2>/dev/null)" = konsole; or return
-    source $dir/art.fish
+    __ash_art $cols
     set -g __ash_need $need
     set -g __ash_prompts 0
     set -g __ash_on 1
     set -g __ash_state $XDG_RUNTIME_DIR/ash-gaze-$fish_pid
     # The helper sets the pace and finds the pointer (source: gaze.c); it rests after 15 minutes
     set -l beats
-    test $need -ge 107; and set beats $__ash_beats
+    test $need -ge 99; and set beats $__ash_beats
     $dir/gaze $fish_pid $parent $cols $__ash_state $dir $beats </dev/null >/dev/null 2>&1 &
     set -g __ash_ticker $last_pid
     disown $__ash_ticker 2>/dev/null

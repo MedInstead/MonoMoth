@@ -13,7 +13,7 @@
     { "type": "host", "key": "UNIT    ", "format": "{version}" },
     { "type": "os", "key": "SYSTEM  ", "format": "{name}" },
     { "type": "kernel", "key": "KERNEL  ", "format": "{release}" },
-    { "type": "uptime", "key": "UPTIME  " },
+    { "type": "uptime", "key": "UPTIME  ", "format": "{days}d {hours}h {minutes}m" },
     { "type": "memory", "key": "MEMORY  ", "format": "{percentage-bar} {percentage}" },
     { "type": "disk", "key": "STORAGE ", "folders": "/", "format": "{size-percentage-bar} {size-percentage}" },
     { "type": "battery", "key": "BATTERY ", "format": "{capacity-bar} {capacity}" },

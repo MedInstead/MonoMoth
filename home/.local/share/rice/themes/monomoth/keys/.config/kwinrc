@@ -16,4 +16,4 @@ hud-desktop-dropEnabled=true
 vibranceEnabled=true
 
 [Script-hud-desktop-drop]
-zones=top;213,26;239,26
+zones=top;214,26;240,26

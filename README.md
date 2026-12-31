@@ -55,6 +55,9 @@ rice game             # on or off?
 rice game toggle      # also: on, off
 ```
 
+It works in every theme. A new theme made with `rice new` keeps it; only a widget you add that moves all the time has to be told:
+copy `Gaming.qml` from `local.lyrics8/contents/ui` beside its QML files and let its timers and animations run only while that is not `on`.
+
 On a laptop with Intel UHD graphics, the main menu of Hollow Knight: Silksong went from about 70-85 to 125 frames per second (without a
 frame limit).
 

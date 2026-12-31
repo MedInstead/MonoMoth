@@ -18,7 +18,7 @@ Item {
             id: tank
             anchors.verticalCenter: parent.verticalCenter
             width: pill.media || pill.hud.timerLeft > 0 ? 84 : 212; height: 26
-            level: pill.hud.volume / 100; lively: pill.media; still: pill.still
+            level: pill.hud.volume / 100; lively: pill.media; still: pill.still || pill.hud.gaming
             lure: pill.lure < 0 ? -1 : Math.max(0, Math.min(width, pill.lure - r.x - x))
         }
         Row {
@@ -31,7 +31,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 3; height: 5; radius: 1.5
                 gradient: Gradient { GradientStop { position: 0; color: A.sky } GradientStop { position: 1; color: A.sel } }
-                SequentialAnimation on height { running: pill.media; loops: Animation.Infinite
+                SequentialAnimation on height { running: pill.media && !pill.hud.gaming; loops: Animation.Infinite
                     NumberAnimation { to: 14 - (bar.index % 3) * 3; duration: 300 + bar.index * 70; easing.type: Easing.InOutSine }
                     NumberAnimation { to: 4; duration: 340 + bar.index * 50; easing.type: Easing.InOutSine } } } }
         }

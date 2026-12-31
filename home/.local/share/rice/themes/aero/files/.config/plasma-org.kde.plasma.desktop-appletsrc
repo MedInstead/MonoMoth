@@ -138,6 +138,7 @@ plugin=org.kde.plasma.kickoff
 
 [Containments][305][Applets][306][Configuration][General]
 favoritesPortedToKAstats=true
+icon=aero-launcher
 
 [Containments][305][Applets][307]
 immutability=1

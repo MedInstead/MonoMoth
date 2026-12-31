@@ -85,6 +85,8 @@
 .local/share/aurorae
 .local/share/sounds
 .local/share/hud-osd
+.local/share/icons/hicolor/scalable/apps/monomoth-launcher.svg
+.local/share/icons/hicolor/scalable/apps/aero-launcher.svg
 .local/share/icons/Gothic-Sigil
 .local/share/icons/Bone-White
 .local/share/icons/Bibata-Modern-Ice

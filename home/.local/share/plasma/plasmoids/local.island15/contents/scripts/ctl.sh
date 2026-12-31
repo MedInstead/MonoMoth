@@ -43,6 +43,7 @@ color) n=$(gdbus call --session --timeout 120 --dest org.kde.KWin --object-path 
   [ -n "$n" ] && { h=$(printf '#%06X' $((n & 0xFFFFFF))); qdbus6 org.kde.klipper /klipper org.kde.klipper.klipper.setClipboardContents "$h"; notify-send -a "HUD Island" -i color-picker "Color copied" "$h"; } ;;
 calc) timeout 4 qalc -t -- "$2" 2>&1 | tail -1 ;;
 theme) "$HOME/.local/bin/rice" next ;;
+game) "$HOME/.local/bin/rice" game toggle ;;
 lock) loginctl lock-session ;;
 sleep) systemctl suspend ;;
 power) qdbus6 org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt.promptAll ;;

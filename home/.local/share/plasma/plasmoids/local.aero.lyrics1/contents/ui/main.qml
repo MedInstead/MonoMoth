@@ -10,7 +10,8 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     toolTipMainText: src.track || "HUD Lyrics"
     toolTipSubText: src.artist
-    Source { id: src; web: Plasmoid.configuration.web }
+    Loader { id: gaming; source: "Gaming.qml"; readonly property bool on: item ? item.on : false } // game mode: hold still
+    Source { id: src; web: Plasmoid.configuration.web; wanted: !gaming.on }
     function pick(auto_, one) { Plasmoid.configuration.autoLayout = auto_; Plasmoid.configuration.oneLine = one }
     Plasmoid.contextualActions: [
         PlasmaCore.Action { text: "Layout: Automatic"; checkable: true; checked: Plasmoid.configuration.autoLayout; onTriggered: root.pick(true, Plasmoid.configuration.oneLine) },

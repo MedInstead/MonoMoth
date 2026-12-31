@@ -98,6 +98,7 @@ hostapd
 hwdetect
 hwinfo
 inetutils
+intel-gpu-tools
 intel-lpmd
 intel-media-driver
 intel-ucode
@@ -139,6 +140,7 @@ lsscsi
 lvm2
 man-db
 man-pages
+mangohud
 mdadm
 meld
 mesa-utils
@@ -235,6 +237,7 @@ wine-mono
 wine-staging
 winetricks
 wireplumber
+wl-clipboard
 wpa_supplicant
 xdg-user-dirs
 xdotool

@@ -5,51 +5,51 @@
 <desc>Generated with Qt</desc>
 <defs>
 <linearGradient gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="72" id="gradient1">
-    <stop offset="0" stop-color="#dee0e2" stop-opacity="1" />
-    <stop offset="0.48" stop-color="#b2b8bb" stop-opacity="1" />
-    <stop offset="0.52" stop-color="#a8aeb2" stop-opacity="1" />
-    <stop offset="1" stop-color="#c2c6c9" stop-opacity="1" />
+    <stop offset="0" stop-color="#c6e1f9" stop-opacity="1" />
+    <stop offset="0.48" stop-color="#7abaf0" stop-opacity="1" />
+    <stop offset="0.52" stop-color="#68b1ee" stop-opacity="1" />
+    <stop offset="1" stop-color="#95c8f3" stop-opacity="1" />
 </linearGradient>
 </defs>
 <g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
-font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+font-family="JetBrainsMono Nerd Font" font-size="10" font-weight="400" font-style="normal" 
 >
 </g>
 
 <g fill="#000000" fill-opacity="1" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-113.636)"
-font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+font-family="JetBrainsMono Nerd Font" font-size="10" font-weight="400" font-style="normal" 
 opacity="0" >
 <rect x="10" y="50" width="22" height="22"/>
 </g>
 
-<g fill="#6d7174" fill-opacity="1" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-113.636)"
-font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+<g fill="#44739b" fill-opacity="1" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-113.636)"
+font-family="JetBrainsMono Nerd Font" font-size="10" font-weight="400" font-style="normal" 
 opacity="0.8" >
 <circle cx="21" cy="61" r="10.4"/>
 </g>
 
 <g fill="url(#gradient1)" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-113.636)"
-font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+font-family="JetBrainsMono Nerd Font" font-size="10" font-weight="400" font-style="normal" 
 >
 <circle cx="21" cy="61" r="9.4"/>
 </g>
 
 <g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(2.27273,0,0,2.27273,-22.7273,-113.636)"
-font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+font-family="JetBrainsMono Nerd Font" font-size="10" font-weight="400" font-style="normal" 
 opacity="0.42" >
 <ellipse cx="21" cy="56.4" rx="6.4" ry="3.4"/>
 </g>
 
 <g fill="none" stroke="#ffffff" stroke-opacity="1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="matrix(2.27273,0,0,2.27273,-8.88178e-16,6.21725e-15)"
-font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+font-family="JetBrainsMono Nerd Font" font-size="10" font-weight="400" font-style="normal" 
 >
 <path vector-effect="none" fill-rule="nonzero" d="M7.6,7.6 L14.4,7.6 L14.4,14.4 L7.6,14.4 L7.6,7.6 Z "/>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
-font-family="Exo 2" font-size="10.5" font-weight="500" font-style="normal" 
+font-family="JetBrainsMono Nerd Font" font-size="10" font-weight="400" font-style="normal" 
 >
 </g>
 </g>

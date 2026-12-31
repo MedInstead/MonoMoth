@@ -11,7 +11,7 @@ def one(p, sections, keys):
         if l.startswith("["): keep = not any(re.search(s, l) for s in sections)
         if keep and not any(re.match(k, l) for k in keys): out.append(l)
     open(p, "w", encoding="utf-8").write(re.sub(r"\n{3,}", "\n\n", "".join(out)))
-ini("plasma-org.kde.plasma.desktop-appletsrc", [r"\[ConfigDialog\]$"], [r"LastVideoPosition=", r"positions=", r"changedPositions=", r"screenMapping=", r"itemsOnDisabledScreens=", r"popup(Height|Width)="])
+ini("plasma-org.kde.plasma.desktop-appletsrc", [r"\[ConfigDialog\]$"], [r"notes=", r"LastVideoPosition=", r"positions=", r"changedPositions=", r"screenMapping=", r"itemsOnDisabledScreens=", r"popup(Height|Width)="])
 ini("kscreenlockerrc", keys=[r"LastVideoPosition="])
 ini("kwinrc", [r"^\[Tiling\]"])
 ini("plasmashellrc", [r"^\[Updates\]"])

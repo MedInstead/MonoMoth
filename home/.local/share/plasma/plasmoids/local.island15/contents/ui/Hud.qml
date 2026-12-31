@@ -18,6 +18,8 @@ Item {
     property bool toasts: true
     property int openDelay: 180
     property int closeDelay: 450
+    readonly property bool gaming: gameUnit.item ? gameUnit.item.on : false // game mode: hold still
+    Loader { id: gameUnit; source: "Gaming.qml" }
     property int transparency: 0                     // percent, for the mode in use
     readonly property color ground: Qt.rgba(11 / 255, 11 / 255, 13 / 255, 1 - transparency / 100)
     signal optionToggled(string name)
@@ -117,7 +119,7 @@ Item {
     property int artRounds: 0
     readonly property string idleArt: "-=[ " + (artFrame < 0 ? art[artIndex].rest : art[artIndex].move[artFrame]) + " ]=-"
     Timer { // waits a few seconds, then plays a short burst
-        running: hud.idle; repeat: true
+        running: hud.idle && !hud.gaming; repeat: true
         interval: hud.artFrame < 0 ? 5000 : 130
         onTriggered: {
             if (hud.artFrame + 1 < hud.art[hud.artIndex].move.length) { hud.artFrame++; return }

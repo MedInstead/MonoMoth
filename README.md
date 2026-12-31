@@ -45,6 +45,20 @@ In Frutiger Aero, the glass orbs in the top corners open the phone and the contr
 right-click for everything else. Colors, day/night and **All looks** are in the island. The weather stays off until you enter a
 city in the control panel.
 
+## Game mode
+
+While a game is fullscreen, the blur is off and the animated widgets hold still; both return when it closes, leaves fullscreen or is
+minimized. Colors (vibrance) stay as they are. **Game** in the island turns it on or off by hand, also for games in a window:
+
+```
+rice game             # on or off?
+rice game toggle      # also: on, off
+```
+
+On a laptop with Intel UHD graphics, the main menu of Hollow Knight: Silksong went from about 85 to 126 frames per second (without a
+frame limit). Browsers, video players and other programs that are fullscreen without being a game are listed in
+`home/.local/share/kwin/scripts/rice-game/contents/code/main.js`.
+
 ## Save changes
 
 ```
@@ -65,7 +79,7 @@ This saves the theme that is on, and leaves the other one alone. `files.txt` lis
 | Konsole colors, prompt, animated greeting | `konsole`, `.config/fish/ash-bone.fish`, `.config/fastfetch` |
 | See-through Dolphin and VS Code | `.config/Kvantum`, `vscode-glass` |
 | Shortcuts, window effects and everything both themes share | `home/.config` |
-| The theme switcher and each theme's own settings | `home/.local/share/rice` |
+| The theme switcher, game mode and each theme's own settings | `home/.local/share/rice` |
 | Frutiger Aero: phone, desktop widgets, effects, looks | `home/.config/quickshell`, `home/.config/hyper-aero` |
 | Frutiger Aero: island, tray, lyrics, desktops, screens, pointer | `plasma/plasmoids/local.aero.*`, `plasma/shells/local.aero`, `icons/Aero-Glass` |
 | Frutiger Aero: living aquarium in the terminal (type `aquarium` for a full one) | `.config/fish/aero.fish`, `.config/fastfetch/art/aquarium` |
@@ -73,7 +87,7 @@ This saves the theme that is on, and leaves the other one alone. `files.txt` lis
 
 ## Not included
 
-Passwords and accounts, Wi-Fi networks, the hotspot password (a new one is made), monitor layout, desktop icon
+Passwords and accounts, your notes in the island, Wi-Fi networks, the hotspot password (a new one is made), monitor layout, desktop icon
 positions, the apps themselves beyond `packages.txt`, and your own documents.
 
 ## Credits

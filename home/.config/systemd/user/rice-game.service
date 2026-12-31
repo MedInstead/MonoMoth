@@ -1,0 +1,9 @@
+[Unit]
+Description=Game mode: blur and animated widgets are off
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -I %h/.local/share/rice/game.py apply
+ExecStop=/usr/bin/python3 -I %h/.local/share/rice/game.py restore

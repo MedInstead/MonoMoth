@@ -7,6 +7,7 @@
   rice save             save the desktop as it is now into the theme that is on
   rice new <id> <name>  start a new theme as a copy of the one that is on
   rice check [theme]    is a theme complete?
+  rice game [toggle]    game mode: no blur, still widgets (by itself for fullscreen games)
 A switch that fails, or is cut off halfway, is put back by itself."""
 import fcntl, json, os, pwd, re, shutil, subprocess, sys, time
 HOME = os.path.expanduser("~")
@@ -233,6 +234,7 @@ def recover():
 def swap(old, new, source):
     """the one way anything changes: safety copy, switch, look if it came up, otherwise back"""
     stamp = f"{SAFETY}/{time.strftime('%Y%m%d-%H%M%S')}"
+    if not TEST: sh("systemctl", "--user", "stop", "rice-game.service", timeout=40)  # it would put back the old theme's effects later
     hook(old, "off"); shell_stop(); note("closed")
     try: collect(stamp); write(stamp + "/theme", old + "\n")
     except Exception: shell_start(); hook(old, "on"); raise
@@ -300,6 +302,7 @@ def main(a):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if args[:1] == ["game"]: os.execv(sys.executable, [sys.executable, "-I", BASE + "/game.py", *args[1:]])
     # started from a panel button we would be closed together with Plasma, so continue on our own
     if args and args[0] in ("use", "next", "undo") and not TEST and not os.environ.get("RICE_OWN"):
         r = subprocess.run(["systemd-run", "--user", "--collect", "--quiet", "--wait", "--pipe", "--unit=rice-switch", "--setenv=RICE_OWN=1", sys.executable, os.path.abspath(__file__), *args]); sys.exit(r.returncode)

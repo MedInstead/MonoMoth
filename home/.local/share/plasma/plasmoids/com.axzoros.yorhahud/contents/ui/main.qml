@@ -43,6 +43,7 @@ PlasmoidItem {
         readonly property string accentColor: "#ffffff"
         readonly property string dimColor: "#888888"
 
+        Loader { id: gaming; source: "Gaming.qml"; readonly property bool on: item ? item.on : false } // game mode: hold still
         property int tick: 0
         property string spinner: "\\"
         property string hexStream: "00 00 00 00"
@@ -52,6 +53,7 @@ PlasmoidItem {
 
         property real pulseOpacity: 1.0
         SequentialAnimation on pulseOpacity {
+            running: !gaming.on
             loops: Animation.Infinite
             NumberAnimation { to: 0.2; duration: 800; easing.type: Easing.InOutSine }
             NumberAnimation { to: 1.0; duration: 800; easing.type: Easing.InOutSine }
@@ -98,7 +100,7 @@ PlasmoidItem {
 
         Timer {
             interval: 60
-            running: true
+            running: !gaming.on
             repeat: true
             onTriggered: {
                 tick++
@@ -125,7 +127,7 @@ PlasmoidItem {
 
         Rectangle {
             width: parent.width; height: 1 * s; color: accentColor; opacity: 0.1
-            NumberAnimation on y { from: 0; to: 230; duration: 4000; loops: Animation.Infinite }
+            NumberAnimation on y { running: !gaming.on; from: 0; to: 230; duration: 4000; loops: Animation.Infinite }
         }
 
         Column {

@@ -1,0 +1,2 @@
+{ "KPackageStructure": "KWin/Script", "X-Plasma-API": "javascript", "X-Plasma-MainScript": "code/main.js",
+  "KPlugin": { "Id": "rice-game", "Name": "Game Mode", "Description": "Turns the rice's game mode on while a game is fullscreen", "Version": "1.0", "License": "GPL", "EnabledByDefault": false } }

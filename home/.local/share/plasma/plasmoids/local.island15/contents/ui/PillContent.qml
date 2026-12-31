@@ -20,7 +20,7 @@ Item {
                 required property int index
                 anchors.verticalCenter: parent.verticalCenter
                 width: 2; height: 5; color: "#f2f2f2"
-                SequentialAnimation on height { running: pill.media; loops: Animation.Infinite
+                SequentialAnimation on height { running: pill.media && !pill.hud.gaming; loops: Animation.Infinite
                     NumberAnimation { to: 13 - (bar.index % 3) * 2; duration: 300 + bar.index * 70; easing.type: Easing.InOutSine }
                     NumberAnimation { to: 4; duration: 340 + bar.index * 50; easing.type: Easing.InOutSine } } } }
         }

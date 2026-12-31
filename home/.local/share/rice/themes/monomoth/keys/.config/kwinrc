@@ -13,6 +13,7 @@ Saturation=1.3000
 better_blur_dxEnabled=true
 blurEnabled=false
 hud-desktop-dropEnabled=true
+rice-gameEnabled=true
 vibranceEnabled=true
 
 [Script-hud-desktop-drop]

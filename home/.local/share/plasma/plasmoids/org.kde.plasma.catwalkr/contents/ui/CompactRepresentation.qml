@@ -135,10 +135,11 @@ Item {
                 sensorId: "cpu/all/usage"
                 updateRateLimit: plasmoid.configuration.updateRateLimit
             }
+            Loader { id: gaming; visible: false; source: "Gaming.qml"; readonly property bool on: item ? item.on : false } // game mode: hold still
             Timer {
                 id: switchTimer
                 repeat: true
-                running: true
+                running: !gaming.on
                 interval: Math.ceil(
                               5000 / Math.sqrt(
                                   totalSensor.value + 35) - 400) // Used from original widget

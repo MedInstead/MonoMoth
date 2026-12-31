@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Game mode: no blur and no animated widgets while you play; everything returns when it is turned off.
+"""Game mode: the animated widgets hold still while you play. Behind a game each of their updates makes the blur redraw, which costs a third
+of the frames; with them still the blur itself is free, so it stays on and windows keep their look.
   rice game            on or off?
   rice game toggle     the button in the island; also: on, off
 rice-game.service is running exactly while game mode is on; the widgets watch it (Gaming.qml) and hold still. Nothing is written into KDE's settings, so a crash cannot leave it on."""
 import fcntl, json, os, subprocess, sys
 RUN = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}") + "/rice-game"; UNIT = "rice-game.service"
-BLUR = ("better_blur_dx", "blur")
 def sh(*a):
     try: return subprocess.run(a, capture_output=True, text=True, timeout=20)
     except (OSError, subprocess.TimeoutExpired) as e: return subprocess.CompletedProcess(a, 99, "", str(e))
-def fx(method, *a): return sh("qdbus6", "org.kde.KWin", "/Effects", "org.kde.kwin.Effects." + method, *a).stdout.split()
 def get(name, default=None):
     try: return open(f"{RUN}/{name}").read()
     except OSError: return default
@@ -22,13 +21,11 @@ def active(u=UNIT): return sh("systemctl", "--user", "is-active", u).stdout.stri
 def power(on): return sh("systemctl", "--user", "start" if on else "stop", UNIT)
 
 def apply():  # ExecStart
-    was = {"effects": [e for e in fx("loadedEffects") if e in BLUR], "aero": active("aero-shell.service")}
+    was = {"aero": active("aero-shell.service")}
     put("was", json.dumps(was))  # first, so that a cut-off start can still be undone
-    for e in was["effects"]: fx("unloadEffect", e)
     if was["aero"]: sh("systemctl", "--user", "stop", "aero-shell.service")
 def restore():  # ExecStop
     was = json.loads(get("was", "{}"))
-    for e in was.get("effects", []): fx("loadEffect", e)
     if was.get("aero") and active("graphical-session.target"): sh("systemctl", "--user", "start", "--no-block", "aero-shell.service")  # not while logging out
     put("was", None)
 def choose(on):

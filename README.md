@@ -47,15 +47,15 @@ city in the control panel.
 
 ## Game mode
 
-Press **Game** in the island before you play, and again afterwards. While it is on, the blur is off and the animated widgets hold
-still. Colors (vibrance) stay as they are. The same from a terminal:
+Press **Game** in the island before you play, and again afterwards. While it is on, the animated widgets hold still: behind a
+game, each of their updates makes the blur redraw. Windows, blur and colors stay as they are. The same from a terminal:
 
 ```
 rice game             # on or off?
 rice game toggle      # also: on, off
 ```
 
-On a laptop with Intel UHD graphics, the main menu of Hollow Knight: Silksong went from about 85 to 126 frames per second (without a
+On a laptop with Intel UHD graphics, the main menu of Hollow Knight: Silksong went from about 70-85 to 125 frames per second (without a
 frame limit).
 
 ## Save changes

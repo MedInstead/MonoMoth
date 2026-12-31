@@ -1,5 +1,5 @@
 [Unit]
-Description=Game mode: blur and animated widgets are off
+Description=Game mode: the animated widgets hold still
 PartOf=graphical-session.target
 
 [Service]

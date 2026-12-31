@@ -7,7 +7,7 @@
   rice save             save the desktop as it is now into the theme that is on
   rice new <id> <name>  start a new theme as a copy of the one that is on
   rice check [theme]    is a theme complete?
-  rice game [toggle]    game mode: no blur, still widgets; also: on, off
+  rice game [toggle]    game mode: the animated widgets hold still; also: on, off
 A switch that fails, or is cut off halfway, is put back by itself."""
 import fcntl, json, os, pwd, re, shutil, subprocess, sys, time
 HOME = os.path.expanduser("~")
@@ -234,7 +234,7 @@ def recover():
 def swap(old, new, source):
     """the one way anything changes: safety copy, switch, look if it came up, otherwise back"""
     stamp = f"{SAFETY}/{time.strftime('%Y%m%d-%H%M%S')}"
-    if not TEST: sh("systemctl", "--user", "stop", "rice-game.service", timeout=40)  # it would put back the old theme's effects later
+    if not TEST: sh("systemctl", "--user", "stop", "rice-game.service", timeout=40)  # it would start the old theme's widgets later
     hook(old, "off"); shell_stop(); note("closed")
     try: collect(stamp); write(stamp + "/theme", old + "\n")
     except Exception: shell_start(); hook(old, "on"); raise

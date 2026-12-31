@@ -7,7 +7,7 @@
   rice save             save the desktop as it is now into the theme that is on
   rice new <id> <name>  start a new theme as a copy of the one that is on
   rice check [theme]    is a theme complete?
-  rice game [toggle]    game mode: no blur, still widgets (by itself for fullscreen games)
+  rice game [toggle]    game mode: no blur, still widgets; also: on, off
 A switch that fails, or is cut off halfway, is put back by itself."""
 import fcntl, json, os, pwd, re, shutil, subprocess, sys, time
 HOME = os.path.expanduser("~")

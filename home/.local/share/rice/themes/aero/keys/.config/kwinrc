@@ -20,7 +20,6 @@ better_blur_dxEnabled=true
 blurEnabled=false
 hud-desktop-dropEnabled=true
 mouseclickEnabled=true
-rice-gameEnabled=true
 vibranceEnabled=true
 
 [Script-hud-desktop-drop]

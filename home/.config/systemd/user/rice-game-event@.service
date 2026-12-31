@@ -1,6 +1,0 @@
-[Unit]
-Description=A fullscreen game appeared or left (%i)
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/python3 -I %h/.local/share/rice/game.py event %i

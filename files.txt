@@ -27,9 +27,8 @@
 !.local/share/rice/switching
 .local/bin/rice
 .local/share/applications/rice-next.desktop
-# --- game mode (the KWin script is saved with .local/share/kwin below)
+# --- game mode
 .config/systemd/user/rice-game.service
-.config/systemd/user/rice-game-event@.service
 # --- Frutiger Aero: phone, desktop widgets, effects, looks
 .config/hyper-aero
 !.config/hyper-aero/wallpapers/custom

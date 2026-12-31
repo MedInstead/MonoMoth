@@ -47,8 +47,8 @@ city in the control panel.
 
 ## Game mode
 
-While a game is fullscreen, the blur is off and the animated widgets hold still; both return when it closes, leaves fullscreen or is
-minimized. Colors (vibrance) stay as they are. **Game** in the island turns it on or off by hand, also for games in a window:
+Press **Game** in the island before you play, and again afterwards. While it is on, the blur is off and the animated widgets hold
+still. Colors (vibrance) stay as they are. The same from a terminal:
 
 ```
 rice game             # on or off?
@@ -56,8 +56,7 @@ rice game toggle      # also: on, off
 ```
 
 On a laptop with Intel UHD graphics, the main menu of Hollow Knight: Silksong went from about 85 to 126 frames per second (without a
-frame limit). Browsers, video players and other programs that are fullscreen without being a game are listed in
-`home/.local/share/kwin/scripts/rice-game/contents/code/main.js`.
+frame limit).
 
 ## Save changes
 

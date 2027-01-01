@@ -51,13 +51,8 @@ PlasmoidItem {
         property real signalStrength: 98.2
         property real bbSync: 99.9
 
-        property real pulseOpacity: 1.0
-        SequentialAnimation on pulseOpacity {
-            running: !gaming.on
-            loops: Animation.Infinite
-            NumberAnimation { to: 0.2; duration: 800; easing.type: Easing.InOutSine }
-            NumberAnimation { to: 1.0; duration: 800; easing.type: Easing.InOutSine }
-        }
+        // everything that moves follows the one timer below (5 steps a second): smooth animations redrew the desktop 60 times a second
+        readonly property real pulseOpacity: 0.6 + 0.4 * Math.cos(tick * Math.PI / 4) // 1.6 s per pulse
 
         Sensors.Sensor { id: cpuSensor; sensorId: "cpu/all/usage" }
         Sensors.Sensor { id: ramUsed; sensorId: "memory/physical/used" }
@@ -99,7 +94,7 @@ PlasmoidItem {
         }
 
         Timer {
-            interval: 60
+            interval: 200
             running: !gaming.on
             repeat: true
             onTriggered: {
@@ -114,7 +109,7 @@ PlasmoidItem {
                 }
                 hexStream = h;
 
-                if (tick % 100 === 0) {
+                if (tick % 30 === 0) {
                     let progs = ["A140: GRAVITY", "R010: LASER", "A060: P-SHIELD", "R050: SPEAR"];
                     podProgram = progs[Math.floor(Math.random() * progs.length)];
                 }
@@ -127,7 +122,7 @@ PlasmoidItem {
 
         Rectangle {
             width: parent.width; height: 1 * s; color: accentColor; opacity: 0.1
-            NumberAnimation on y { running: !gaming.on; from: 0; to: 230; duration: 4000; loops: Animation.Infinite }
+            y: (tick * 11.5) % 230 // top to bottom in 4 s
         }
 
         Column {

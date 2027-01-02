@@ -44,6 +44,7 @@ color) n=$(gdbus call --session --timeout 120 --dest org.kde.KWin --object-path 
 calc) timeout 4 qalc -t -- "$2" 2>&1 | tail -1 ;;
 theme) "$HOME/.local/bin/rice" next ;;
 game) "$HOME/.local/bin/rice" game toggle ;;
+saver) "$HOME/.local/bin/rice" game saver ;;
 lock) loginctl lock-session ;;
 sleep) systemctl suspend ;;
 power) qdbus6 org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt.promptAll ;;

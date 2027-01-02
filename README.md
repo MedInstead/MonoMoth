@@ -48,7 +48,8 @@ city in the control panel.
 ## Game mode
 
 Press **Game** in the island before you play, and again afterwards. While it is on, the animated widgets hold still: behind a
-game, each of their updates makes the blur redraw. Windows, blur and colors stay as they are. The same from a terminal:
+game, each of their updates makes the blur redraw. Windows, blur and colors stay as they are. KDE's Power Saver mode does the
+same by itself, and everything moves again when you leave it. Game mode from a terminal:
 
 ```
 rice game             # on or off?

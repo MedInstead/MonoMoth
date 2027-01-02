@@ -18,7 +18,10 @@ Item {
     property bool toasts: true
     property int openDelay: 180
     property int closeDelay: 450
-    readonly property bool gaming: gameUnit.item ? gameUnit.item.on : false // game mode: hold still
+    readonly property bool gaming: gameUnit.item ? gameUnit.item.on : false // game mode and Power Saver: hold still
+    readonly property bool gameMode: gameUnit.item ? gameUnit.item.game : false
+    readonly property bool saving: gameUnit.item ? gameUnit.item.saver : false
+    onSavingChanged: run(["saver"]) // Aero's phone and desktop widgets rest too
     Loader { id: gameUnit; source: "Gaming.qml" }
     property int transparency: 0                     // percent, for the mode in use
     readonly property color ground: A.ground(1 - transparency / 100)

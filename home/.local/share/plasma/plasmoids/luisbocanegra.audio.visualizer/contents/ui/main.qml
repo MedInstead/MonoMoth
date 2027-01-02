@@ -12,6 +12,7 @@ PlasmoidItem {
     Plasmoid.backgroundHints: editMode ? PlasmaCore.Types.StandardBackground : plasmoid.configuration.desktopWidgetBg
     Plasmoid.constraintHints: Plasmoid.configuration.fillPanel ? Plasmoid.CanFillArea : Plasmoid.NoHint
 
+    Loader { id: gaming; visible: false; source: "Gaming.qml"; readonly property bool on: item ? item.on : false } // game mode and Power Saver: hold still
     property bool editMode: Plasmoid.containment.corona?.editMode ?? false
     property bool onDesktop: Plasmoid.location === PlasmaCore.Types.Floating
     property bool horizontal: Plasmoid.formFactor !== PlasmaCore.Types.Vertical
@@ -110,6 +111,8 @@ PlasmoidItem {
 
     Cava {
         id: cava
+        hold: gaming.on
+        halted: main.stopCava || main.pauseByWindow
         framerate: Plasmoid.configuration.framerate
         noiseReduction: Plasmoid.configuration.noiseReduction
         monstercat: Plasmoid.configuration.monstercat

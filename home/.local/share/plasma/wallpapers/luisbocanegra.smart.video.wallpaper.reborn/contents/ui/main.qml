@@ -35,6 +35,9 @@ import "code/enum.js" as Enum
 WallpaperItem {
     id: main
     anchors.fill: parent
+    Loader { id: gaming; visible: false; source: "Gaming.qml"; readonly property bool on: item ? item.on : false } // game mode and Power Saver: hold still
+    property bool warm: false // has shown a picture: pausing right at the start would leave the desktop black
+    Timer { interval: 3000; running: !main.warm && (player.player?.playing ?? false); onTriggered: main.warm = true }
     property bool isLoading: true
     property string videoUrls: main.configuration.VideoUrls
     property list<var> videosConfig: []
@@ -104,7 +107,7 @@ WallpaperItem {
         return !pause;
     }
     property bool playing: {
-        return ((shouldPlay && !batteryPausesVideo && !screenLocked && !screenIsOff && !effectPauseVideo && isCurrentActivity) || effectPlayVideo) && hasVideos;
+        return ((shouldPlay && (lockScreenMode || !gaming.on || !warm) && !batteryPausesVideo && !screenLocked && !screenIsOff && !effectPauseVideo && isCurrentActivity) || effectPlayVideo) && hasVideos;
     }
     property bool shouldBlur: {
         if (!hasVideos) {

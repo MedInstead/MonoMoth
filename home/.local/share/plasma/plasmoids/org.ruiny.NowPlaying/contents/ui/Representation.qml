@@ -618,11 +618,13 @@ Item {
         }
     }
 
+    Loader { id: gaming; visible: false; source: "Gaming.qml"; readonly property bool on: item ? item.on : false } // game mode and Power Saver: hold still
+
     Visualizer {
         id: visualizer
 
         objectName: "visualizer"
-        visible: root.configuredVisualizerEnabled
+        visible: root.configuredVisualizerEnabled && !gaming.on
         barColor: root.configuredVisualizerColorMode === "custom" ? (root.configuredVisualizerColor || "white") : root.effectiveForegroundColor
         barHeight: root.configuredVisualizerBarHeight
         barCount: root.configuredVisualizerBarCount

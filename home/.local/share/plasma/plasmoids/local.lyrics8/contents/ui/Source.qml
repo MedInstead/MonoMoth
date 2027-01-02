@@ -6,6 +6,7 @@ import "lrc.js" as Lrc
 Item {
     id: src
     property bool wanted: true
+    onWantedChanged: if (wanted) look.restart(); else { look.stop(); again.stop(); soon.stop() }
     property bool web: true
     onWebChanged: look.restart()
     property bool online: false // the current one is a browser video
@@ -63,7 +64,7 @@ Item {
     Timer { id: again; interval: 700; onTriggered: src.fetch() }
     property int serial: 0
     readonly property string script: decodeURIComponent(String(Qt.resolvedUrl("../scripts/lyrics.py")).replace("file://", ""))
-    function fetch() { serial++; loading = true; sh.connectSource(command + " #" + serial) }
+    function fetch() { if (!wanted) return; serial++; loading = true; sh.connectSource(command + " #" + serial) }
     readonly property string command: "python3 -I '" + script.replace(/'/g, "'\\''") + "'" + (web ? " --web" : "")
     // looking up a browser video: only once it has stayed for a moment, and once per video
     property string ask: ""

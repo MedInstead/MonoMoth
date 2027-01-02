@@ -9,7 +9,7 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     toolTipMainText: src.track || "HUD Lyrics"
     toolTipSubText: src.artist
-    Loader { id: gaming; source: "Gaming.qml"; readonly property bool on: item ? item.on : false } // game mode: hold still
+    Loader { id: gaming; source: "Gaming.qml"; readonly property bool on: item ? item.on : false } // game mode and Power Saver: no lyrics
     Source { id: src; web: Plasmoid.configuration.web; wanted: !gaming.on }
     function pick(auto_, one) { Plasmoid.configuration.autoLayout = auto_; Plasmoid.configuration.oneLine = one }
     Plasmoid.contextualActions: [
@@ -18,6 +18,7 @@ PlasmoidItem {
         PlasmaCore.Action { text: "Layout: Several Lines"; checkable: true; checked: !Plasmoid.configuration.autoLayout && !Plasmoid.configuration.oneLine; onTriggered: root.pick(false, false) }
     ]
     fullRepresentation: Layouts {
+        visible: !gaming.on
         Layout.minimumWidth: 200; Layout.minimumHeight: 32 // the same in every layout, so switching never resizes the widget
         Layout.preferredWidth: root.inPanel ? 420 : 900; Layout.preferredHeight: root.inPanel ? 460 : 160
         src: root.source
@@ -30,7 +31,7 @@ PlasmoidItem {
     // in a panel: the line being sung; click for all of them
     compactRepresentation: Item {
         Layout.minimumWidth: t.width + 16; Layout.preferredWidth: t.width + 16
-        T { id: t; anchors.centerIn: parent; width: Math.min(implicitWidth, 360); px: 12; text: root.source.synced && root.source.line >= 0 ? root.source.lines[root.source.line].text || "· · ·" : root.source.track || "// LYRICS" }
+        T { id: t; anchors.centerIn: parent; width: Math.min(implicitWidth, 360); px: 12; text: gaming.on ? "// LYRICS" : root.source.synced && root.source.line >= 0 ? root.source.lines[root.source.line].text || "· · ·" : root.source.track || "// LYRICS" }
         MouseArea { anchors.fill: parent; onClicked: root.expanded = !root.expanded }
     }
 }

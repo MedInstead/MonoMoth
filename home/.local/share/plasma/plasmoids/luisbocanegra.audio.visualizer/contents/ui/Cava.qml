@@ -40,6 +40,18 @@ Item {
     readonly property bool loadingFailed: process.loadingFailed
     readonly property bool usingFallback: process.usingFallback
     readonly property bool running: process.running
+    property bool hold: false // game mode and Power Saver: no audio reading at all
+    property bool halted: false // stopped for another reason
+    onHoldChanged: {
+        if (hold) {
+            process.stop();
+        } else if (!halted) {
+            const before = process.command;
+            launch();
+            if (process.command === before)
+                process.start();
+        }
+    }
     readonly property string cavaCommand: process.command
     readonly property string cavaConfig: {
         let config = `[general]
@@ -95,15 +107,21 @@ waves=${root.waves}
         return config;
     }
     function restart() {
-        process.restart();
+        if (!hold)
+            process.restart();
     }
     function start() {
-        process.start();
+        if (!hold)
+            process.start();
     }
     function stop() {
         process.stop();
     }
     onCavaConfigChanged: {
+        if (!hold)
+            launch();
+    }
+    function launch() {
         if (barCount > 0 && cavaConfig != "") {
             process.command = `bash -c 'exec cava -p /dev/stdin <<-EOF
 ${cavaConfig}

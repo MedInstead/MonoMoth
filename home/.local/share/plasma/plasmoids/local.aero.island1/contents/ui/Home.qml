@@ -100,7 +100,7 @@ RowLayout {
             Btn { icon: "media-record-symbolic"; text: "Record"; onClicked: page.hud.act("record") }
             Btn { icon: "color-picker"; text: "Color"; onClicked: page.hud.act("color") }
             Btn { icon: "preferences-desktop-theme-global"; text: "Theme"; onClicked: page.hud.act("theme") }
-            Btn { icon: "input-gaming-symbolic"; text: "Game"; on: page.hud.gaming; enabled: !page.hud.busy.game; onClicked: page.hud.toggle("game") }
+            Btn { icon: "input-gaming-symbolic"; text: "Game"; on: page.hud.gameMode; enabled: !page.hud.busy.game; onClicked: page.hud.toggle("game") }
             Btn { icon: "system-lock-screen"; text: "Lock"; onClicked: page.hud.act("lock") }
             Btn { icon: "system-suspend"; text: "Sleep"; onClicked: page.hud.act("sleep") }
             Btn { icon: "system-shutdown"; text: "Power"; onClicked: page.hud.act("power") }
